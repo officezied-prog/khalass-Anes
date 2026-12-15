@@ -563,6 +563,44 @@
   <div class="stkgrid" id="stkGrid"></div>
   <p class="note">Every design here was drawn for this app, so it is free to print.</p>
 </div></div>
+<div class="dlgwrap" id="hqDlg" hidden role="dialog" aria-modal="true" aria-labelledby="hqTitle" aria-describedby="hqIntro"><div class="dlg hqdlg">
+  <h3 id="hqTitle">Big print file at real size</h3>
+  <p class="note" id="hqIntro">For the print shop: your design at its true size in cm, drawn from your original pictures, as sharp as they allow.</p>
+  <div class="hqgrid">
+    <label class="f"><span>Side</span><select id="hqSide"><option value="front">Front</option><option value="back">Back</option><option value="both">Front and back</option></select></label>
+    <label class="f"><span>File type</span><select id="hqFmt"><option value="pdf">PDF (for print shops)</option><option value="png">PNG picture</option><option value="tif">TIFF picture</option></select></label>
+    <label class="f"><span>Quality</span><select id="hqDpi"><option value="150">150 DPI (quick)</option><option value="200">200 DPI</option><option value="300">300 DPI (best for most prints)</option><option value="360">360 DPI</option><option value="600">600 DPI (very fine lines)</option></select></label>
+  </div>
+  <div id="hqPdfOpt">
+    <label class="chk"><input type="checkbox" id="hqCrop"> 1 cm margin with crop marks</label>
+    <label class="chk"><input type="checkbox" id="hqPlace"> Add a page: where it goes on the clothes</label>
+  </div>
+  <label class="chk"><input type="checkbox" id="hqMir"> Mirror (for transfer paper)</label>
+  <p class="hqsum" id="hqSum"></p>
+  <p class="warn" id="hqBad" role="alert" hidden></p>
+  <p class="note" id="hqDpiNote"></p>
+  <p class="hqest" id="hqEstT" aria-live="polite"></p>
+  <div class="hqlow" id="hqLow" hidden><b>These pictures may look blurry at their size:</b><ul id="hqLowList"></ul><p class="note">Make them smaller on the clothes, or use bigger pictures. You can still save.</p></div>
+  <div class="hqprog" id="hqProgBox" role="progressbar" aria-labelledby="hqProgT" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><div class="hqbar"><i id="hqBarI"></i></div><span id="hqProgT"></span></div>
+  <p class="note" id="hqMsg" role="status" aria-live="polite"></p>
+  <div class="row"><button type="button" class="pri" id="hqGo">Save print file</button><button type="button" id="hqStop" hidden>Stop</button><button type="button" id="hqClose">Close</button></div>
+</div></div>
+<div class="dlgwrap" id="hqRsDlg" hidden role="dialog" aria-modal="true" aria-labelledby="hqRsTitle"><div class="dlg hqrsdlg">
+  <div class="hqrshd"><h3 id="hqRsTitle">At real size</h3><button type="button" id="hqRsX">Close</button></div>
+  <p class="note">The picture as big as it will be printed. Look at it from about 50 cm away, like a shirt seen by someone near you.</p>
+  <div class="row hqrsbar" role="radiogroup" aria-label="Zoom">
+    <label class="chk"><input type="radio" name="hqRsZ" value="1" checked> Real size</label>
+    <label class="chk"><input type="radio" name="hqRsZ" value="2"> 2 times closer</label>
+    <button type="button" id="hqRsCal" aria-expanded="false" aria-controls="hqRsCalBox">Check the size with a ruler</button>
+  </div>
+  <div id="hqRsCalBox" class="hqcal" hidden>
+    <p class="note">Hold a ruler on the screen. Move the slider until this black bar is exactly 5 cm long.</p>
+    <div class="hqruler" id="hqRsRuler" aria-hidden="true"></div>
+    <div class="row"><label class="f hqcalk"><span>Bar length</span><input type="range" id="hqRsK" min="15" max="150" step="0.1"></label><button type="button" id="hqRsCalReset">Reset</button></div>
+  </div>
+  <div class="hqrsview" id="hqRsView" tabindex="0" role="img" aria-label="The picture at its printed size. Scroll to see more of it."><canvas id="hqRsCv"></canvas></div>
+  <p class="note" id="hqRsInfo" role="status" aria-live="polite"></p>
+</div></div>
 <script src="lib/three.min.js"></script>
 <script>window.THREE||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous" referrerpolicy="no-referrer"><\/script>')</script>
 <script>

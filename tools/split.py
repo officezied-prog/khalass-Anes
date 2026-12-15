@@ -29,7 +29,8 @@ JS = [
     ('14-print-methods.js', '/* ---------- print method per part'),
     ('15-sticker-library.js', '/* ---------- stickers: the built-in library'),
     ('16-stickers.js', '/* ---------- stickers: "Stickers and shapes"'),
-    ('17-start.js', '/* ---------- sample design'),
+    ('17-hq-print-files.js', '/* ---------- hq: big, sharp print files'),
+    ('99-start.js', '/* ---------- sample design'),
 ]
 
 
