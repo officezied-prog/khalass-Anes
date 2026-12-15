@@ -12,13 +12,15 @@ A browser app for designing clothes and seeing them in 3D.
 - **Tech sheet (PDF)**: front and back drawings with lettered measurements, a size table XS–3XL graded from your size, fabric and print method, and where each picture and text sits (in cm from the collar and the centre).
 - **Fabrics**: 32 fabrics (jersey, slub, piqué, rib, interlock, waffle, French terry, fleece, sherpa, mesh, linen, denim and more) with weight, stretch and drape. The fabric shows on the 2D design and in 3D, and the app says which print methods suit it.
 - **Camera and codes**: make a QR tag that holds the exact garment; photographing it later opens the same garment. Link a shop barcode to a garment so scanning it opens that garment. On claude.ai, Claude can read a size or care label from a photo.
+- **Photograph real clothes**: "Photograph real clothes" opens the camera (or the phone's camera app, or a picture file). Take the front, then the back (or skip it). The app cuts the clothes out of the background, guesses the kind (T-shirt, tank top, long sleeve, hoodie…), keeps their real colours, and puts them in 3D so you can design on them at once. The photos stay on the device.
 - **New kinds of clothes from photos**: upload a front photo and a back photo of real clothes laid flat. The app removes the background, takes the shape from the photos, and builds the 3D model from them. Give the full height in cm for real-size printing. Save the shape with a name to use it again.
-- **Pictures and text**: add photos or logos, move, resize, rotate, mirror, remove the background and change the colours. Text in English, Japanese, Chinese, Arabic and more, with outline, shadow, curved text (also for Arabic) and vertical Japanese text (縦書き). Upload your own font file.
+- **Pictures and text**: add photos or logos, move, resize, rotate, mirror, remove the background and change the colours. Text in English, Japanese, Chinese, Korean, Arabic, Persian, Hindi and more, with outline, shadow, curved text (also for Arabic) and vertical Japanese text (縦書き). Upload your own font file.
+- **Font library**: 260 free fonts are built into the app (no internet needed): 153 Latin, 40 Arabic, 36 that write Persian, 9 Simplified and 2 Traditional Chinese, 16 Japanese, 18 Korean and 25 Hindi. "Browse fonts" shows them as cards with search (try graffiti, pixel, horror, kawaii), language and style filters (street, brush, hand, script, retro, pixel, gothic, horror, cute, stencil, serif, tech, calligraphy, sport, bold, clean, round), favourites, "Can write my text" and "Show my text". Letters a font does not have come from a matching font for that language. Before a print file is made, the app checks that every font is ready.
 - **Exact placement**: snapping guides to the centre and the print area, one-tap placements (full front, centre chest, left chest logo, back neck, upper back, full back), sizes and positions shown in cm, arrow keys move 1 mm (Shift: 1 cm), and a lock for each layer.
 - **Parts outside the clothes** stay visible with red stripes, with a warning and "Move inside" / "Shrink to fit" buttons. The print file only contains what is on the fabric.
 - **Colours**: see the design on every colour at once, with a "low contrast" warning. Type a colour code and the clothes change at once: HEX (#1F2F57), RGB (31 47 87), CMYK (C100 M60 Y0 K40), Lab (L 50 a 10 b -40) or a colour name. Save your supplier's own codes (for example a Pantone number or the mill's code) with their colour, or import them from a CSV list; after that the code alone works.
 - **Wrap-around prints**: tick "Wrap around to the other side" and a picture or text that goes past the side of the clothes continues on the back (or the front), row by row along the body, in 2D, 3D and the print files.
-- **Background and look**: choose the colour behind the clothes (white, greys, black, beige, sky blue, mint, pink, lilac or your own colour), also for saved pictures, and switch the app between light and dark.
+- **Colours of the app**: the "Colours" menu changes the app colour (Black, Charcoal, Navy, Ocean, Teal, Forest, Olive, Burgundy, Plum, Purple, Rose, Coffee, Sand, Slate or your own), the highlight colour (Red, Orange, Gold, Lime, Green, Turquoise, Blue, Violet, Pink or your own), light or dark, and the colour behind the clothes (white, greys, black, beige, sky blue, mint, pink, lilac or your own), also for saved pictures. Text always stays easy to read.
 - **Phones**: one finger on an empty part scrolls the page, one finger on a picture or text moves it, and two fingers make it bigger or smaller and turn it. A bar at the bottom jumps to Design, Clothes, Picture, Text, Layers and 3D.
 - **Check before printing**: one button checks both sides (sharpness in DPI, parts off the clothes, too big for the print area, text too small for the print method, see-through parts on dark clothes, fabric and print method that do not match, too many colours for screen printing) and offers one-click fixes. It also runs by itself before saving a print file.
 - **All sizes**: see the design on every size from XS to 3XL at the same scale, choose how the design changes between sizes (same size in cm, grow with the chest, fit each print area), and save the print files for all sizes in one ZIP.
@@ -32,7 +34,7 @@ A browser app for designing clothes and seeing them in 3D.
 
 ## How to run it
 
-It is one file: `index.html`. Open it in a modern browser (Chrome, Edge, Firefox or Safari). It needs an internet connection to load the 3D library (three.js) and the fonts (Google Fonts).
+Open `index.html` in a modern browser (Chrome, Edge, Firefox or Safari). Keep the `fonts/` and `lib/` folders next to it: they hold the fonts and the libraries, so the app works without internet. If they are missing, the app loads the libraries from cdnjs and a few fonts from Google Fonts instead.
 
 For local testing you can serve the folder:
 
@@ -46,7 +48,8 @@ Then open http://localhost:8765.
 
 - Parts of a picture outside the clothes cannot be printed on a finished garment; they stay in the project but not in the print file.
 - Shop barcodes (EAN/UPC) hold only a product number, with no measurements or fabric. They work after you link them to a garment.
-- There is no live camera view inside claude.ai: "Scan" opens the phone camera or a file picker, then reads the photo.
+- There is no live camera view inside claude.ai: "Scan" and "Photograph real clothes" open the phone camera or a file picker there. Opened from a web address (https) or from the files on your computer, the live camera works.
+- The cut-out works best with the clothes on a plain floor, bed or wall in a different colour. With a busy background, move "Edge" or take the photo again.
 - Size labels describe the body, not the clothes. Measurements worked out from body sizes are estimates.
 - The sewing pattern is a solid first pattern, not a finished production pattern. Sew a sample first. Raglan and batwing sleeves are drawn as normal set-in sleeves, and plackets are not drawn. Always print at 100% and check the 10 cm square.
 - Fabric values are typical values. Ask your supplier for exact shrinkage and stretch.
@@ -57,7 +60,8 @@ Then open http://localhost:8765.
 ## Credits
 
 - Pattern drafting method adapted from FreeSewing (MIT licence).
-- Libraries loaded from cdnjs: three.js r128 (MIT), jsPDF 2.5.1 (MIT), qrcode-generator 1.4.4 (MIT), jsQR 1.4.0 (Apache-2.0), html5-qrcode 2.3.8 (Apache-2.0).
+- Libraries in `lib/` (copies of the cdnjs files, see `lib/README.txt`): three.js r128 (MIT), JSZip 3.10.1 (MIT), jsPDF 2.5.1 (MIT), qrcode-generator 1.4.4 (MIT), jsQR 1.4.0 (Apache-2.0), html5-qrcode 2.3.8 (Apache-2.0).
+- Fonts in `fonts/`: 260 families from Google Fonts and their makers, all under the SIL Open Font License or Apache 2.0. The full list with each licence is in `fonts/LICENSES.txt`. The fonts were made smaller for the web (Chinese, Japanese and Korean fonts keep the common characters); `tools/fontbuild.py` rebuilds them.
 
 ## Notes
 

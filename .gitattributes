@@ -1,1 +1,6 @@
 * text=auto eol=lf
+# generated or third-party files: no diffs, not counted as project code
+fonts/f/*.js -diff linguist-generated
+fonts/previews.js -diff linguist-generated
+fonts/catalog.js -diff linguist-generated
+lib/*.js -diff linguist-vendored
