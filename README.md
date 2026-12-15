@@ -1,0 +1,66 @@
+# Khalass
+
+A browser app for designing clothes and seeing them in 3D.
+
+تطبيق في المتصفح لتصميم الملابس ورؤيتها بشكل ثلاثي الأبعاد.
+
+## What it does
+
+- **25 kinds of clothes**: T-shirts (crew, V-neck, scoop, henley, polo, pocket, raglan, oversized, longline, crop, cap sleeve, boat neck, jersey, rugby), long sleeve, mock neck, muscle and tank tops, sweatshirt, hoodies (pullover, zip, quarter zip, short sleeve, cropped) and batwing. Change any part (sleeves, hood, length, neck, fit, shoulders, bottom band, pocket, zip) and the shape changes right away.
+- **Exact measurements**: chest, length, shoulder and sleeve, plus optional neck width, front neck drop, armhole, sleeve opening, bottom width, band height and pocket height. The clothes are drawn at real size (11 px per cm). A body-measurement helper turns the person's chest and height into clothes measurements with room to move (ease) for slim, regular, relaxed or oversized, and suggests a size (EN 13402).
+- **Sewing pattern at 1:1**: front, back, sleeve (cap fitted to the armhole), neckband, hood, cuffs, bottom band and pocket, with seam allowance, grain lines and fold marks. Save it as a PDF of A4 or Letter pages (with a 10 cm test square, page map and joining marks) or as one SVG sheet in millimetres for print shops and plotters.
+- **Tech sheet (PDF)**: front and back drawings with lettered measurements, a size table XS–3XL graded from your size, fabric and print method, and where each picture and text sits (in cm from the collar and the centre).
+- **Fabrics**: 32 fabrics (jersey, slub, piqué, rib, interlock, waffle, French terry, fleece, sherpa, mesh, linen, denim and more) with weight, stretch and drape. The fabric shows on the 2D design and in 3D, and the app says which print methods suit it.
+- **Camera and codes**: make a QR tag that holds the exact garment; photographing it later opens the same garment. Link a shop barcode to a garment so scanning it opens that garment. On claude.ai, Claude can read a size or care label from a photo.
+- **New kinds of clothes from photos**: upload a front photo and a back photo of real clothes laid flat. The app removes the background, takes the shape from the photos, and builds the 3D model from them. Give the full height in cm for real-size printing. Save the shape with a name to use it again.
+- **Pictures and text**: add photos or logos, move, resize, rotate, mirror, remove the background and change the colours. Text in English, Japanese, Chinese, Arabic and more, with outline, shadow, curved text (also for Arabic) and vertical Japanese text (縦書き). Upload your own font file.
+- **Exact placement**: snapping guides to the centre and the print area, one-tap placements (full front, centre chest, left chest logo, back neck, upper back, full back), sizes and positions shown in cm, arrow keys move 1 mm (Shift: 1 cm), and a lock for each layer.
+- **Parts outside the clothes** stay visible with red stripes, with a warning and "Move inside" / "Shrink to fit" buttons. The print file only contains what is on the fabric.
+- **Colours**: see the design on every colour at once, with a "low contrast" warning. Type a colour code and the clothes change at once: HEX (#1F2F57), RGB (31 47 87), CMYK (C100 M60 Y0 K40), Lab (L 50 a 10 b -40) or a colour name. Save your supplier's own codes (for example a Pantone number or the mill's code) with their colour, or import them from a CSV list; after that the code alone works.
+- **Wrap-around prints**: tick "Wrap around to the other side" and a picture or text that goes past the side of the clothes continues on the back (or the front), row by row along the body, in 2D, 3D and the print files.
+- **Background and look**: choose the colour behind the clothes (white, greys, black, beige, sky blue, mint, pink, lilac or your own colour), also for saved pictures, and switch the app between light and dark.
+- **Phones**: one finger on an empty part scrolls the page, one finger on a picture or text moves it, and two fingers make it bigger or smaller and turn it. A bar at the bottom jumps to Design, Clothes, Picture, Text, Layers and 3D.
+- **Check before printing**: one button checks both sides (sharpness in DPI, parts off the clothes, too big for the print area, text too small for the print method, see-through parts on dark clothes, fabric and print method that do not match, too many colours for screen printing) and offers one-click fixes. It also runs by itself before saving a print file.
+- **All sizes**: see the design on every size from XS to 3XL at the same scale, choose how the design changes between sizes (same size in cm, grow with the chest, fit each print area), and save the print files for all sizes in one ZIP.
+- **History**: the app keeps your last 10 versions in the browser by itself; restore one or compare it with the design on screen.
+- **Text shapes**: wave, rise, flag, bulge, pinch, circle (badge) and slant, with an amount slider, for every language including Arabic and Japanese.
+- **My product codes**: a list of shop barcodes linked to garments, with import and export as CSV. EAN-13, EAN-8, UPC-A and UPC-E numbers are checked, and GS1 web links are read (never opened).
+- **Browse fabrics**: a picture grid of all fabrics in the garment's colour, with filters (group, weight, stretch, good for my print method), search, and typical press and wash tips.
+- **Ideas**: search Google Images, Pinterest, Behance or Dribbble, bring a picture back, and get quick versions of it. On claude.ai, Claude can draw a new original design in a similar style and put it on the clothes you choose.
+- **3D preview**: turn the clothes left and right, see the front, side and back, zoom, auto-turn, and change the thickness.
+- **Saving**: front and back print files at real size and 300 DPI (cut to the garment), a 3D preview picture, a front-and-back mockup, the sewing pattern, the tech sheet, a QR tag, and a project file you can open again later.
+
+## How to run it
+
+It is one file: `index.html`. Open it in a modern browser (Chrome, Edge, Firefox or Safari). It needs an internet connection to load the 3D library (three.js) and the fonts (Google Fonts).
+
+For local testing you can serve the folder:
+
+```
+python -m http.server 8765
+```
+
+Then open http://localhost:8765.
+
+## Honest limits
+
+- Parts of a picture outside the clothes cannot be printed on a finished garment; they stay in the project but not in the print file.
+- Shop barcodes (EAN/UPC) hold only a product number, with no measurements or fabric. They work after you link them to a garment.
+- There is no live camera view inside claude.ai: "Scan" opens the phone camera or a file picker, then reads the photo.
+- Size labels describe the body, not the clothes. Measurements worked out from body sizes are estimates.
+- The sewing pattern is a solid first pattern, not a finished production pattern. Sew a sample first. Raglan and batwing sleeves are drawn as normal set-in sleeves, and plackets are not drawn. Always print at 100% and check the 10 cm square.
+- Fabric values are typical values. Ask your supplier for exact shrinkage and stretch.
+- The 3D view is a realistic shell, not a cloth simulation.
+- Pantone, RAL and NCS colour books belong to their companies, so the app does not come with their colours: save each code once with its HEX, RGB or Lab value from your supplier.
+- Wrap-around works best below the sleeves; across the armholes the shape of the clothes bends the design.
+
+## Credits
+
+- Pattern drafting method adapted from FreeSewing (MIT licence).
+- Libraries loaded from cdnjs: three.js r128 (MIT), jsPDF 2.5.1 (MIT), qrcode-generator 1.4.4 (MIT), jsQR 1.4.0 (Apache-2.0), html5-qrcode 2.3.8 (Apache-2.0).
+
+## Notes
+
+- Creating new designs with Claude only works when the page is opened as an artifact on claude.ai. Everything else works anywhere.
+- Saved kinds of clothes are kept in the browser and inside project files.
+- Use pictures from the internet for ideas only. Don't print other people's logos, brands or artwork without permission.
