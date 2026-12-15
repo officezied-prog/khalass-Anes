@@ -31,6 +31,9 @@ A browser app for designing clothes and seeing them in 3D.
 - **Ideas**: search Google Images, Pinterest, Behance or Dribbble, bring a picture back, and get quick versions of it. On claude.ai, Claude can draw a new original design in a similar style and put it on the clothes you choose.
 - **3D preview**: turn the clothes left and right, see the front, side and back, zoom, auto-turn, and change the thickness.
 - **Saving**: front and back print files at real size and 300 DPI (cut to the garment), a 3D preview picture, a front-and-back mockup, the sewing pattern, the tech sheet, a QR tag, and a project file you can open again later.
+- **Colour panels**: two or three fabric colours sewn into one garment. Layouts: straight across, up and down, diagonal, V shape, curve, wave, zigzag, yoke, bottom band, three stripes, side panels, sleeves, raglan. Seam looks: none, single, double, flatlock, piping. Every panel stays at least 3 cm wide. Shown in 2D, 3D, the tech sheet, the sewing pattern (cut lines with 1 cm seam allowance) and all sizes.
+- **How each part is made**: every picture or text can have its own method (DTG, screen print, DTF, sublimation, embroidery, vinyl, print and cut, transfer paper, foil, patch, rhinestones, laser, all-over print), a finish (glitter, metallic, flock, puff…) and a cut or sewn border. The preview shows the finish. "Print methods and machines" explains each method, its machines, fabrics, heat settings and the files to send to the print shop. Cut files (SVG with a CutContour line) for vinyl and print-and-cut.
+- **Stickers and shapes**: 183 original stickers and decorations in 10 groups and 12 badge kits (frame plus your own words), in your colours, searchable in English, Arabic and Persian. Each can go on as printed, sticker cut, embroidered patch, rhinestones or glitter vinyl.
 
 ## How to run it
 
@@ -43,6 +46,18 @@ python -m http.server 8765
 ```
 
 Then open http://localhost:8765.
+
+## How the code is organised
+
+The app runs from the single file `index.html`, but it is edited in small parts in `src/` (style, page, and the script cut into about 20 files by subject, each 10–80 KB):
+
+```
+python -I tools/build.py      # src/ -> index.html (the order is in src/order.txt)
+python -I tools/split.py      # index.html -> src/ (after changing index.html directly)
+python -I tools/checkjs.py index.html   # syntax check
+```
+
+Change the files in `src/`, then run `build.py`; commit both.
 
 ## Honest limits
 

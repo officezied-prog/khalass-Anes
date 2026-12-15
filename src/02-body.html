@@ -1,0 +1,568 @@
+</style>
+</head>
+<body>
+<header class="top">
+  <h1 class="brand">KHALASS <b>3D</b></h1>
+  <p class="tag">Design clothes, then turn them around in 3D</p>
+  <div class="hact">
+    <details class="menu" id="bgMenu"><summary class="btn" title="App look, app colour, highlight colour and the colour behind the clothes">Colours</summary>
+      <div class="mlist bgl">
+        <p class="mh" id="uiLbl">App look</p>
+        <div class="seg" role="radiogroup" aria-labelledby="uiLbl"><button type="button" role="radio" data-ui="auto">Auto</button><button type="button" role="radio" data-ui="light">Light</button><button type="button" role="radio" data-ui="dark">Dark</button></div>
+        <p class="mh" id="thLbl">App colour</p>
+        <div class="bgsw" id="thSw" role="group" aria-labelledby="thLbl"><input type="color" id="thCol" value="#2a4a6b" title="Your own" aria-label="Your own app colour"></div>
+        <p class="mh" id="acLbl">Highlight colour</p>
+        <div class="bgsw" id="acSw" role="group" aria-labelledby="acLbl"><input type="color" id="acCol" value="#ffcc00" title="Your own" aria-label="Your own highlight colour"></div>
+        <p class="mh">Behind the clothes</p>
+        <div class="bgsw" id="bgSw"></div>
+        <label class="bgc">Your own colour <input type="color" id="bgCol" value="#a9c7e8"></label>
+        <label class="chk"><input type="checkbox" id="bgShot" checked> Use it in saved pictures</label>
+      </div>
+    </details>
+    <label class="btn" for="openFile">Open project</label>
+    <input type="file" id="openFile" accept=".json,application/json" hidden>
+    <button id="saveProj">Save project</button>
+    <details class="menu" id="expMenu">
+      <summary class="btn pri">Save picture</summary>
+      <div class="mlist">
+        <button id="pckBtn" type="button">Check before printing</button>
+        <button data-exp="front">Front print file (PNG)</button>
+        <button data-exp="back">Back print file (PNG)</button>
+        <button type="button" id="pmCutF">Front cut file (SVG)</button>
+        <button type="button" id="pmCutB">Back cut file (SVG)</button>
+        <label class="chk mchk"><input type="checkbox" id="pmMirror"> Mirror print files</label>
+        <p class="note pmmnote" id="pmMirNote"></p>
+        <button data-exp="shot">3D preview picture (PNG)</button>
+        <button data-exp="flat">Front and back mockup (PNG)</button>
+        <button data-exp="tech">Tech sheet for the factory (PDF)</button>
+        <button data-exp="patA4">Sewing pattern 1:1 (PDF, A4 pages)</button>
+        <button data-exp="patLetter">Sewing pattern 1:1 (PDF, Letter pages)</button>
+        <button data-exp="patSVG">Sewing pattern 1:1 (SVG, one sheet)</button>
+      </div>
+    </details>
+  </div>
+</header>
+
+<div class="dlgwrap" id="cwDlg" hidden role="dialog" aria-modal="true" aria-labelledby="cwTitle"><div class="dlg">
+  <h3 id="cwTitle">Your design on every colour</h3>
+  <p class="note">Tap a colour to use it. "Low contrast" means much of the design is close to that colour and may be hard to see.</p>
+  <div class="cwgrid" id="cwGrid"></div>
+  <button id="cwClose">Close</button>
+</div></div>
+<div class="dlgwrap" id="fb2Dlg" hidden role="dialog" aria-modal="true" aria-labelledby="fb2Title"><div class="dlg fb2dlg">
+  <div class="fb2head"><h3 id="fb2Title">Choose a fabric</h3><button type="button" id="fb2Close">Close</button></div>
+  <p class="note">The swatches show your garment colour. Tap a fabric to use it. ✓ = good for that print method, ~ = works with care.</p>
+  <p class="note" id="fb2Photo" hidden>Your photo already shows the real fabric. The fabric you pick here is used for print advice, the sewing pattern and the 3D look.</p>
+  <div class="fb2fil">
+    <label class="f"><span>Search</span><input type="search" id="fb2Q" placeholder="cotton, fleece, polo…" autocomplete="off" spellcheck="false"></label>
+    <label class="f"><span>Group</span><select id="fb2Grp"><option value="">All groups</option></select></label>
+    <label class="f"><span>Weight</span><select id="fb2W"><option value="">Any weight</option><option value="l">Light (under 160 g/m²)</option><option value="m">Medium (160–240 g/m²)</option><option value="h">Heavy (over 240 g/m²)</option></select></label>
+    <label class="f"><span>Stretch</span><select id="fb2St"><option value="">Any stretch</option><option value="0">None</option><option value="1">Some</option><option value="2">A lot</option></select></label>
+    <label class="f"><span>How it will be printed</span><select id="fb2Pm"></select></label>
+  </div>
+  <div class="row"><label class="chk"><input type="checkbox" id="fb2Good">Only fabrics good for my print method</label><button type="button" id="fb2Reset" hidden>Clear filters</button></div>
+  <p class="note" id="fb2Count" role="status" aria-live="polite"></p>
+  <div class="fb2body"><div class="fb2grid" id="fb2Grid"></div><aside class="fb2det" id="fb2Det" aria-label="About this fabric"></aside></div>
+</div></div>
+<div class="dlgwrap" id="catDlg" hidden role="dialog" aria-modal="true" aria-labelledby="catTitle"><div class="dlg catdlg">
+  <h3 id="catTitle">My product codes</h3>
+  <p class="note">A shop barcode only holds a product number. Link it to a garment here: scanning it later opens that garment with its measurements, fabric and colour. EAN-13, EAN-8, UPC-A and UPC-E numbers are checked, and GS1 web links are read but never opened.</p>
+  <div class="catadd">
+    <label class="f"><span>Barcode number, or text read from a code</span><input type="text" id="catCode" autocomplete="off" spellcheck="false" maxlength="2000" placeholder="5901234123457"></label>
+    <label class="f"><span>Name (optional)</span><input type="text" id="catName" autocomplete="off" maxlength="24"></label>
+  </div>
+  <div class="row"><button type="button" id="catOpen">Open this code</button><button type="button" id="catAdd" class="pri">Link to the clothes on screen</button></div>
+  <p class="note" id="catMsg" role="status"></p>
+  <ul class="errs" id="catErrs"></ul>
+  <h4 id="catCount">No codes linked yet.</h4>
+  <div id="catFindBox" hidden><label class="f"><span>Find a code or name</span><input type="search" id="catFind" autocomplete="off"></label></div>
+  <ul class="catlist" id="catList" aria-labelledby="catCount"></ul>
+  <div class="row">
+    <button type="button" id="catImp">Import a list (CSV)</button>
+    <input type="file" id="catFile" accept=".csv,.txt,text/csv,text/plain" hidden>
+    <button type="button" id="catExp">Save the list (CSV)</button>
+    <span class="sp"></span>
+    <button type="button" id="catClose">Close</button>
+  </div>
+  <details class="mx"><summary>How the CSV list works</summary><div class="note" id="catHelpBody"></div></details>
+</div></div>
+<div class="dlgwrap" id="hvDlg" hidden role="dialog" aria-modal="true" aria-labelledby="hvTitle" aria-describedby="hvIntro"><div class="dlg hv">
+  <h3 id="hvTitle">History</h3>
+  <p class="note" id="hvIntro">The app keeps your last 10 versions in this browser. It saves one by itself about 20 seconds after you change something. Use "Save project" to keep your work for good.</p>
+  <div class="row"><button id="hvSave" class="pri">Save a version now</button><button id="hvClose">Close</button></div>
+  <p class="note" id="hvMsg" role="status" aria-live="polite"></p>
+  <div id="hvListBox">
+    <p class="note" id="hvEmpty">No versions yet. Change something in your design and the app saves a version by itself.</p>
+    <ul class="hvlist" id="hvList" aria-label="Saved versions, newest first"></ul>
+  </div>
+  <div id="hvCmp" hidden>
+    <h3 id="hvCmpT" tabindex="-1">Compare with your design now</h3>
+    <div class="seg" role="group" aria-label="Side to show"><button id="hvSF" class="on" aria-pressed="true">Front</button><button id="hvSB" aria-pressed="false">Back</button></div>
+    <div class="hvcmp">
+      <figure><figcaption id="hvCapA">This version</figcaption><img id="hvImgA" alt="" width="300" height="375"><p class="note" id="hvNoA" hidden>No picture of this side was kept for this version.</p></figure>
+      <figure><figcaption>Your design now</figcaption><canvas id="hvNow" width="300" height="375" role="img" aria-label="Your design now, front"></canvas></figure>
+    </div>
+    <div class="row"><button id="hvCmpRestore" class="pri">Restore this version</button><button id="hvBack">Back to the list</button></div>
+  </div>
+</div></div>
+<div class="dlgwrap" id="srDlg" hidden role="dialog" aria-modal="true" aria-labelledby="srTitle"><div class="dlg">
+  <h3 id="srTitle">All sizes at true scale</h3>
+  <p class="note" id="srIntro">Every size of these clothes with your design, all drawn at the same scale.</p>
+  <p class="warn" id="srOff" hidden></p>
+  <div id="srBody">
+    <div class="two">
+      <label class="f"><span>Design on each size</span><select id="srRule"><option value="same">Same size in cm on every size</option><option value="grow">Grow with the chest</option><option value="fit">Fit each print area</option></select></label>
+      <label class="f"><span>Side</span><select id="srSide"><option value="front">Front</option><option value="back">Back</option></select></label>
+    </div>
+    <p class="note" id="srRuleNote"></p>
+    <div class="srgrid" id="srGrid"></div>
+    <p class="note">The ZIP has one folder per size with the front and back print files (300 DPI, real size, cut to the clothes), and a table of all sizes (sizes.csv).</p>
+  </div>
+  <p class="note" id="srMsg" role="status" aria-live="polite"></p>
+  <div class="row"><button class="pri" id="srZip">Save print files for all sizes (ZIP)</button><button id="srClose">Close</button></div>
+</div></div>
+<main class="app">
+  <section class="card side" aria-label="Tools">
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="clothes" aria-selected="true">Clothes</button>
+      <button role="tab" data-tab="ideas" aria-selected="false">Ideas</button>
+      <button role="tab" data-tab="image" aria-selected="false">Picture</button>
+      <button role="tab" data-tab="text" aria-selected="false">Text</button>
+      <button role="tab" data-tab="layers" aria-selected="false">Layers</button>
+    </nav>
+
+    <div class="pane" id="p-clothes">
+      <button type="button" class="pri wide camgo" id="camBtn"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.6l1.6-2.4h6.6L16.9 7h2.6A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.8" r="3.6"/></svg>Photograph real clothes</button>
+      <p class="note camgonote">Take a photo of the front and the back. The app cuts the clothes out and makes them 3D.</p>
+      <h3>Clothes made from</h3>
+      <div class="seg wide" id="modeSeg">
+        <button data-mode="shape" class="on">Ready-made shape</button>
+        <button data-mode="photo">My photos</button>
+      </div>
+      <div class="scan">
+        <label class="btn" for="scanIn">Scan a tag or label with the camera</label>
+        <input type="file" id="scanIn" accept="image/*" capture="environment" hidden>
+        <p class="note" id="scanMsg" role="status">Photograph a Khalass QR tag to open that exact garment, a shop barcode you linked before, or a size or care label so Claude can read it.</p>
+        <button id="linkCode" hidden>Link this code to the clothes on screen</button>
+        <button type="button" id="catBtn">My product codes</button>
+        <div id="h5q" hidden></div>
+      </div>
+      <div id="shapeBox">
+        <h3>Kind of clothes</h3>
+        <div class="types" id="types"></div>
+        <details class="mk" id="mkBox">
+          <summary>Change the shape, size and measurements</summary>
+          <p class="note">Pick the parts. The shape changes right away. Changing a part puts in the usual measurements for it, which you can then type over.</p>
+          <div class="opts" id="optGrid"></div>
+          <details class="mx" id="bodyBox"><summary>I only know the person's body measurements</summary>
+            <p class="note">Measure around the body, under the arms. The app adds room to move (ease) for the fit you pick, and suggests a size.</p>
+            <div class="bodyf">
+              <label class="f"><span>Chest around the body (cm)</span><input type="number" id="bChest" min="50" max="180" step="0.5" inputmode="decimal" placeholder="98"></label>
+              <label class="f"><span>Height (cm, optional)</span><input type="number" id="bHeight" min="90" max="220" step="1" inputmode="numeric" placeholder="175"></label>
+              <label class="f"><span>Fit</span><select id="bFit"><option value="slim">Slim (+4 cm)</option><option value="regular" selected>Regular (+10 cm)</option><option value="relaxed">Relaxed (+18 cm)</option><option value="oversized">Oversized (+30 cm)</option></select></label>
+            </div>
+            <button class="pri" id="bGo">Work out the clothes' measurements</button>
+            <p class="note" id="bNote" role="status"></p>
+          </details>
+          <h4>Size and measurements <span class="mute">(cm, laid flat)</span></h4>
+          <div class="meas">
+            <canvas id="measC" width="300" height="300" aria-label="Where to measure: the letters match the boxes"></canvas>
+            <div id="measF"></div>
+          </div>
+          <details class="mx"><summary>More measurements for an exact drawing (optional)</summary>
+            <p class="note">Leave a box empty and the app works it out from A–D. Measure the clothes lying flat.</p>
+            <div id="mxF"></div>
+          </details>
+          <p class="note" id="measNote"></p>
+          <h4>Save as a new kind of clothes</h4>
+          <div class="row"><input type="text" id="specName" placeholder="My long tee" maxlength="24" aria-label="Name of the new kind"><button class="pri" id="specSave">Save</button></div>
+          <h4>QR tag</h4>
+          <p class="note">A printable tag with a QR code that holds this exact shape, size, measurements, fabric and colour. Sew or stick it on a sample; scanning it later opens the same garment.</p>
+          <button id="tagBtn">Make a QR tag</button>
+          <h4>Sewing pattern at real size</h4>
+          <p class="note">Front, back, sleeve and bands drawn from these measurements, with seam allowance. Print the PDF at 100% and check the 10 cm square.</p>
+          <canvas id="patC" width="560" height="340" aria-label="Preview of the sewing pattern pieces"></canvas>
+          <p class="note" id="patNote"></p>
+          <div class="row"><button data-exp="patA4">Pattern PDF (A4)</button><button data-exp="patLetter">Pattern PDF (Letter)</button><button data-exp="patSVG">One sheet (SVG)</button></div>
+        </details>
+      </div>
+      <div id="photoBox" hidden>
+        <p class="note">Lay the clothes flat on a plain floor or table. Take one photo of the front and one of the back. The app cuts out the background and builds the 3D shape from the two photos.</p>
+        <details class="guide" id="photoGuide">
+          <summary>How to take good photos</summary>
+          <ol>
+            <li><b>Prepare the clothes.</b> Iron or steam them and remove tags, stickers and threads. Lay them flat without stretching. Smooth the sides and armpits by hand.</li>
+            <li><b>Plain background with contrast.</b> A white or grey sheet for dark clothes; a grey or darker one for white clothes. No patterns, wood or busy floors.</li>
+            <li><b>Soft, even light.</b> A big window or two lamps, one on each side. No flash and no direct sun: hard shadows get cut out as part of the clothes.</li>
+            <li><b>Straight from above.</b> Hold the phone flat over the middle. On iPhone turn on Settings › Camera › Level and wait for the yellow cross. A tilted phone makes one end look wider.</li>
+            <li><b>Everything in the photo.</b> Both sleeves, the bottom edge and the hood, with a little background all round.</li>
+            <li><b>A neat, even shape.</b> Square the shoulders, spread both sleeves at the same angle, lay a hood flat above the collar.</li>
+            <li><b>Front and back the same way.</b> Same height, distance and light. Mark the phone position with tape.</li>
+            <li><b>Phone settings.</b> Main camera (not 0.5×), no portrait mode or filters, full resolution. Tap and hold on the clothes to lock focus.</li>
+            <li><b>Measure.</b> With a tape measure, measure the clothes as they lie and type the numbers below.</li>
+            <li><b>Check.</b> Zoom in on the neck, shoulders and armpits. If anything is blurry, shadowed or cut off, take it again.</li>
+          </ol>
+        </details>
+        <div class="ph2">
+          <label class="slot" for="phF"><img id="phFi" alt="" hidden><span>Front photo</span></label>
+          <label class="slot" for="phB"><img id="phBi" alt="" hidden><span>Back photo</span></label>
+        </div>
+        <button type="button" class="camsm" id="camBtn2"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.6l1.6-2.4h6.6L16.9 7h2.6A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.8" r="3.6"/></svg>Use the camera</button>
+        <input type="file" id="phF" accept="image/*" hidden>
+        <input type="file" id="phB" accept="image/*" hidden>
+        <label class="f"><span>Background removal <output id="gTolO"></output></span><input type="range" id="gTol" min="2" max="100"></label>
+        <h3>About these clothes</h3>
+        <p class="note">Answer what you know and leave the rest as "Not sure". The answers are saved with the photos. "Full height" also sets the real size, so the app can show print sizes in cm.</p>
+        <div class="opts" id="infoGrid"></div>
+        <div class="two" id="infoM"></div>
+        <div class="row wrap">
+          <button id="infoAI" hidden>Fill in from the photo (Claude)</button>
+          <button id="infoShape">Make a clean ready-made shape from these answers</button>
+        </div>
+        <p class="note" id="infoMsg" role="status"></p>
+        <h3>Look</h3>
+        <div class="seg wide" id="lookSeg"><button data-look="photo" class="on">Photo details</button><button data-look="clean">Clean shape only</button></div>
+        <p class="note" id="lookNote"></p>
+        <label class="chk" id="keepRow"><input type="checkbox" id="gKeep"> Keep the photo's own colours</label>
+        <h3>Save as a new kind of clothes</h3>
+        <div class="row"><input type="text" id="kindName" placeholder="My new shirt" maxlength="24" aria-label="Name of the new kind"><button class="pri" id="kindSave">Save</button></div>
+        <p class="note">The shape from these photos appears under "Kind of clothes", ready to use again in any colour.</p>
+        <button id="phClear">Remove my photos</button>
+      </div>
+      <h3>Colour</h3>
+      <div class="sw" id="sw"></div>
+      <button id="cwBtn" style="margin-top:10px">See my design on every colour</button>
+      <div class="two" style="margin-top:12px">
+        <label class="f"><span>Any colour</span><input type="color" id="gColor"></label>
+        <label class="f"><span>Colour code</span><input type="text" id="gHex" maxlength="60" spellcheck="false" autocomplete="off" placeholder="#1F2F57, RGB, CMYK, Lab…"></label>
+      </div>
+      <p class="note" id="colMsg" role="status"></p>
+      <details class="mx" id="ccBox"><summary>My colour codes (<span id="ccN">0</span>)</summary>
+        <p class="note">Save your supplier's colour codes (a Pantone number, the mill's own code…) with their colour. After that, typing the code is enough.</p>
+        <div class="two"><label class="f"><span>Code</span><input type="text" id="ccCode" maxlength="40" placeholder="e.g. NV-2041"></label><label class="f"><span>Name (optional)</span><input type="text" id="ccName" maxlength="40" placeholder="e.g. Deep navy"></label></div>
+        <button id="ccAdd" type="button">Save the current colour under this code</button>
+        <div class="cclist" id="ccList"></div>
+        <div class="row"><label class="btn" for="ccImp">Import a list (CSV)</label><input type="file" id="ccImp" accept=".csv,text/csv,text/plain" hidden><button id="ccExp" type="button">Save the list (CSV)</button></div>
+        <p class="note">CSV columns: code, name, colour. The colour can be HEX (#1F2F57), R G B with spaces (31 47 87), CMYK or Lab, or three columns R, G, B.</p>
+      </details>
+      <div class="blk" id="blkSec">
+        <h3 id="blkH">Colour panels</h3>
+        <p class="note">Sew two or three fabric colours into one piece of clothing. Colour 1 is the colour above. All panels use the fabric chosen below.</p>
+        <div class="seg wide" id="blkN" role="group" aria-labelledby="blkH"><button type="button" data-n="0">One colour</button><button type="button" data-n="2">Two colours</button><button type="button" data-n="3">Three colours</button></div>
+        <div id="blkBox" hidden>
+          <h4 id="blkLayH">Layout</h4>
+          <div class="blkl" id="blkLay" role="group" aria-labelledby="blkLayH"></div>
+          <p class="note" id="blkWhy"></p>
+          <h4>Colours</h4>
+          <div class="blkc"><span class="blkdot" id="blkD1"></span><span>Colour 1: the main colour (above)</span></div>
+          <div class="blkc"><span class="blkdot" id="blkD2"></span><span id="blkC2L">Colour 2</span><input type="color" id="blkI2" aria-label="Colour 2: any colour"></div>
+          <div class="sw blksw" id="blkS2" role="group" aria-labelledby="blkC2L"></div>
+          <div id="blkR3">
+            <div class="blkc"><span class="blkdot" id="blkD3"></span><span id="blkC3L">Colour 3</span><input type="color" id="blkI3" aria-label="Colour 3: any colour"></div>
+            <div class="sw blksw" id="blkS3" role="group" aria-labelledby="blkC3L"></div>
+          </div>
+          <button type="button" id="blkSwap" class="wide">Swap colours 1 and 2</button>
+          <div id="blkLine">
+            <h4>Seam line</h4>
+            <label class="f"><span><span id="blkP1L">Line position</span><output id="blkP1O"></output></span><input type="range" id="blkP1" min="0" max="1000" step="1"></label>
+            <label class="f" id="blkP2R"><span><span>Line 2 position</span><output id="blkP2O"></output></span><input type="range" id="blkP2" min="0" max="1000" step="1"></label>
+            <label class="f"><span><span id="blkAngL">Angle</span><output id="blkAngO"></output></span><input type="range" id="blkAng" min="-45" max="45" step="1"></label>
+            <div class="seg wide blkshape" id="blkShape" role="group" aria-label="Shape of the seam line"><button type="button" data-sh="straight">Straight</button><button type="button" data-sh="curve">Curve</button><button type="button" data-sh="wave">Wave</button><button type="button" data-sh="zig">Zigzag</button></div>
+            <label class="f" id="blkAmtR"><span><span id="blkAmtL">Curve depth</span><output id="blkAmtO"></output></span><input type="range" id="blkAmt" min="-100" max="100" step="1"></label>
+          </div>
+          <label class="f"><span>Seam look</span><select id="blkSeam"><option value="none">No visible stitching</option><option value="single">Single stitch</option><option value="double">Double stitch (twin needle)</option><option value="flat">Flatlock</option><option value="pipe">Piping</option></select></label>
+          <div class="two" id="blkTcR">
+            <label class="f" id="blkTcMR"><span>Thread</span><select id="blkTcM"><option value="">Matching</option><option value="c">Contrast</option></select></label>
+            <label class="f" id="blkTcCR"><span id="blkTcL">Thread colour</span><input type="color" id="blkTc"></label>
+          </div>
+          <h4>Back</h4>
+          <label class="f"><span>Back of the clothes</span><select id="blkBack"><option value="cont">Continue around</option><option value="same">Same as the front</option><option value="mirr">Mirror the front</option><option value="one">One colour</option></select></label>
+          <p class="note" id="blkBackN"></p>
+          <label class="f" id="blkBkR"><span>Back colour</span><select id="blkBk1"></select></label>
+          <p class="note" id="blkNote" role="status"></p>
+        </div>
+      </div>
+      <h3>Fabric</h3>
+      <label class="f"><span>Fabric</span><select id="fabSel"></select></label>
+      <button type="button" id="fb2Open" class="wide">Browse fabrics</button>
+      <div class="fabcard" id="fabCard"></div>
+      <label class="f"><span>How it will be printed</span><select id="pmSel"></select></label>
+      <button type="button" id="pmGuide" class="wide" aria-haspopup="dialog">Print methods and machines</button>
+      <p class="warn" id="pmNote" hidden></p>
+    </div>
+
+    <div class="pane" id="p-ideas" hidden>
+      <h3>Find ideas on the internet</h3>
+      <form class="row" id="srch">
+        <input type="search" id="q" placeholder="vintage car t-shirt" aria-label="Search words">
+        <button class="pri">Search</button>
+      </form>
+      <div class="links" id="srchLinks"></div>
+      <p class="note">Search opens in a new tab. Save a picture you like, then bring it here.</p>
+      <h3>Bring the picture here</h3>
+      <label class="ref" id="refDrop" for="refFile"><img id="refImg" alt="Reference picture" hidden><span id="refTxt">Choose a picture, drop it here, or paste it (Ctrl+V)</span></label>
+      <input type="file" id="refFile" accept="image/*" hidden>
+      <div id="refBox" hidden>
+        <h3>Put it on</h3>
+        <div class="two">
+          <label class="f"><span>Clothes</span><select id="ideaKind"></select></label>
+          <label class="f"><span>Side</span><select id="ideaSide"><option value="">The side I see now</option><option value="front">Front</option><option value="back">Back</option></select></label>
+        </div>
+        <div id="aiBox">
+          <h3>New design by Claude</h3>
+          <p class="note">Claude looks at the picture and draws a new design in a similar style, with your changes.</p>
+          <label class="f"><span>What should be different?</span><textarea id="aiWant" rows="3" dir="auto" placeholder="Make it a red sports car and add 東京 in Japanese"></textarea></label>
+          <label class="chk"><input type="checkbox" id="aiColor" checked> Also use the clothes colour Claude suggests</label>
+          <label class="chk"><input type="checkbox" id="aiReplace" checked> Replace what is on this side now</label>
+          <div class="row"><button class="pri" id="aiGo" style="flex:1">Make a new design like this</button><button id="aiStop" hidden>Stop</button></div>
+          <p class="note" id="aiMsg" role="status"></p>
+          <div class="aiout" id="aiOut" hidden>
+            <img id="aiImg" alt="Design made by Claude">
+            <p id="aiInfo"></p>
+            <div class="row"><button class="pri" id="aiAdd" style="flex:1">Put it on the clothes</button><button id="aiAgain">Try another</button></div>
+          </div>
+        </div>
+        <p class="note" id="aiOff" hidden>New designs by Claude work when this page is opened on claude.ai. The quick versions below work everywhere.</p>
+        <h3>Quick versions</h3>
+        <p class="note">Made right here from the picture. Click one to put it on the clothes.</p>
+        <div class="vars" id="vars"></div>
+        <p class="note">Use pictures from the internet for ideas. Don't print other people's logos, brands or artwork without permission.</p>
+      </div>
+    </div>
+
+    <div class="pane" id="p-image" hidden>
+      <h3>Add a picture</h3>
+      <p class="note">A car, a logo, a drawing, anything. A PNG with a see-through background works best. You can also drop a picture onto the clothes.</p>
+      <label class="btn pri wide" for="imgFile">Upload picture</label>
+      <input type="file" id="imgFile" accept="image/*" multiple hidden>
+      <button type="button" class="wide stkopen" id="stkOpen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4l-5.3 3 1.2-6-4.5-4.1 6-.7z"/></svg>Stickers and shapes</button>
+      <p class="note">Ready-made stickers, shapes, badges and ornaments, in your colours.</p>
+      <div id="imgProps" hidden>
+        <h3>Selected picture</h3>
+        <div class="pmslot" data-pmslot="image"></div>
+        <label class="f"><span>Background</span>
+          <select data-p="bg"><option value="none">Keep it</option><option value="edges">Remove plain background</option><option value="white">Remove all white</option></select></label>
+        <label class="f" id="tolRow"><span>Removal strength <output></output></span><input type="range" min="2" max="100" data-p="tol"></label>
+        <label class="f"><span>Colours</span>
+          <select data-p="colorMode"><option value="orig">Original colours</option><option value="tint">One colour</option><option value="bw">Black and white</option></select></label>
+        <label class="f" id="tintRow"><span>The one colour</span><input type="color" data-p="tint"></label>
+        <label class="f"><span>Change colour (hue) <output data-u="°"></output></span><input type="range" min="-180" max="180" data-p="hue"></label>
+        <label class="f"><span>Colour strength <output data-u="%"></output></span><input type="range" min="0" max="300" data-p="sat"></label>
+        <label class="f"><span>Brightness <output data-u="%"></output></span><input type="range" min="0" max="200" data-p="bri"></label>
+        <label class="f"><span>Contrast <output data-u="%"></output></span><input type="range" min="0" max="200" data-p="con"></label>
+        <div id="stkProps" hidden>
+          <div class="mh">Sticker colours</div>
+          <p class="note" id="stkPN"></p>
+          <div class="stkpc">
+            <label class="f" id="stkR0"><span>Main</span><input type="color" id="stkC0"></label>
+            <label class="f" id="stkR1"><span>Accent</span><input type="color" id="stkC1"></label>
+            <label class="f" id="stkR2"><span>Outline</span><input type="color" id="stkC2"></label>
+          </div>
+          <div class="fdchips" id="stkPP" role="group" aria-label="Colour sets"></div>
+          <div id="stkKitBox" hidden><p class="note">The words of this badge move with it when you move, resize or turn it.</p><button type="button" id="stkUnkit">Let the words move on their own</button></div>
+        </div>
+        <button id="resetImg">Reset colours</button>
+      </div>
+    </div>
+
+    <div class="pane" id="p-text" hidden>
+      <h3>Add text</h3>
+      <p class="note">Write in any language: English, 日本語, 中文, العربية, and more.</p>
+      <button class="pri wide" id="addText">Add text</button>
+      <div class="chips" id="samples">
+        <button data-s="en">STREET KING</button>
+        <button data-s="ja">東京</button>
+        <button data-s="zh">龙之力</button>
+        <button data-s="ar">الحرية</button>
+      </div>
+      <div id="txtProps" hidden>
+        <h3>Selected text</h3>
+        <div class="pmslot" data-pmslot="text"></div>
+        <label class="f"><span>Text</span><textarea data-p="text" rows="3" dir="auto" id="txtBox"></textarea></label>
+        <label class="f"><span>Font</span><select data-p="font" id="fontSel"></select></label>
+        <button type="button" class="wide" id="fontBrowse" aria-haspopup="dialog" disabled>Browse fonts</button>
+        <label class="btn wide" for="fontFile">Use my own font file</label>
+        <input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2" hidden>
+        <label class="f"><span>Size <output></output></span><input type="range" min="12" max="400" data-p="size"></label>
+        <div class="two">
+          <label class="f"><span>Colour</span><input type="color" data-p="color"></label>
+          <label class="f"><span>Outline colour</span><input type="color" data-p="stroke"></label>
+        </div>
+        <label class="f"><span>Outline width <output></output></span><input type="range" min="0" max="30" data-p="strokeW"></label>
+        <div>
+          <label class="chk"><input type="checkbox" data-p="bold"> Bold</label>
+          <label class="chk"><input type="checkbox" data-p="italic"> Italic</label>
+          <label class="chk"><input type="checkbox" data-p="shadow"> Shadow</label>
+          <label class="chk"><input type="checkbox" data-p="vertical"> Vertical (縦書き)</label>
+        </div>
+        <label class="f"><span>Curve <output data-u="°"></output></span><input type="range" min="-270" max="270" data-p="arc"></label>
+        <p class="note">Curve bends the text. For Arabic and for several lines it bends the whole block, so the letters stay joined.</p>
+        <label class="f"><span>Shape</span><select data-p="fx" id="tfxSel"><option value="none">None (straight)</option><option value="wave">Wave</option><option value="rise">Rise</option><option value="angle">Slant</option><option value="flag">Flag</option><option value="bulge">Bulge (big middle)</option><option value="pinch">Pinch (small middle)</option><option value="circle">Circle (badge)</option></select></label>
+        <label class="f" id="tfxAmtRow"><span>Amount <output></output></span><input type="range" min="-100" max="100" step="1" data-p="fxAmt"></label>
+        <p class="note">Shape bends the whole text, so it works in every language (Arabic letters stay joined). A minus amount bends it the other way.</p>
+        <label class="f"><span>Letter spacing <output data-u="%"></output></span><input type="range" min="-10" max="100" data-p="spacing"></label>
+        <label class="f"><span>Line spacing <output data-u="%"></output></span><input type="range" min="70" max="250" data-p="lineH"></label>
+        <label class="f"><span>Line alignment</span><select data-p="align"><option value="left">Left</option><option value="center">Centre</option><option value="right">Right</option></select></label>
+      </div>
+    </div>
+
+    <div class="pane" id="p-layers" hidden>
+      <h3 id="layHead">Front</h3>
+      <p class="note">Top of the list is printed on top. Switch Front and Back above the clothes.</p>
+      <div class="layers" id="layerList"></div>
+    </div>
+  </section>
+
+  <section class="card editor" aria-label="Design editor">
+    <div class="etop">
+      <div class="seg" id="sideSeg"><button data-side="front" class="on">Front</button><button data-side="back">Back</button></div>
+      <span class="sp"></span>
+      <button id="undo" title="Undo (Ctrl+Z)">Undo</button>
+      <button id="redo" title="Redo (Ctrl+Y)">Redo</button>
+      <button id="histBtn" title="Earlier versions of your design" aria-haspopup="dialog">History</button>
+      <label class="chk"><input type="checkbox" id="guides" checked> Print area</label>
+    </div>
+    <div class="ewrap" id="ewrap">
+      <canvas id="ed" aria-label="Clothes design. Drag pictures and text to move them."></canvas>
+      <div class="drophint">Drop the picture on the clothes</div>
+    </div>
+    <div class="tools" id="tools">
+      <p class="none" id="toolsNone">Click a picture or text on the clothes to move, resize or turn it.</p>
+      <p class="cm" id="cmNote" data-on></p>
+      <div class="warn" id="offNote" hidden role="status"><span id="offText"></span><button data-act="inside">Move inside</button><button data-act="fit">Shrink to fit</button></div>
+      <label class="f" data-on><span>Size <output data-u="%"></output></span><input type="range" min="5" max="400" data-p="scalePct"></label>
+      <label class="f" data-on><span>Turn <output data-u="°"></output></span><input type="range" min="-180" max="180" data-p="rot"></label>
+      <label class="f" data-on><span>Strength <output data-u="%"></output></span><input type="range" min="5" max="100" data-p="opPct"></label>
+      <label class="chk" data-on title="The part that goes past the side of the clothes continues on the other side"><input type="checkbox" data-p="wrap"> Wrap around to the other side</label>
+      <div class="row" data-on>
+        <select id="placeSel" aria-label="Quick placement"><option value="">Place at…</option></select>
+        <button data-act="lock" id="lockBtn">Lock</button>
+        <button data-act="center">Centre</button>
+        <button data-act="fit">Fit in print area</button>
+        <button data-act="flip">Mirror</button>
+        <button data-act="dup">Copy</button>
+        <button data-act="swap" id="swapBtn">Move to back</button>
+        <button data-act="up" title="Bring forward">Forward</button>
+        <button data-act="down" title="Send backward">Backward</button>
+        <button data-act="del">Delete</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="view3d" id="v3" aria-label="3D preview">
+    <canvas id="gl"></canvas>
+    <div class="vtop"><b>3D preview</b><span>Drag to turn · scroll or pinch to zoom</span></div>
+    <div class="vside">
+      <button data-v="in" aria-label="Zoom in">+</button>
+      <button data-v="out" aria-label="Zoom out">−</button>
+      <label class="thick">Thickness<input type="range" id="puff" min="0" max="220"></label>
+    </div>
+    <div class="vctl">
+      <button data-v="left" aria-label="Turn left"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+      <button data-v="front">Front</button>
+      <button data-v="side">Side</button>
+      <button data-v="back">Back</button>
+      <button data-v="right" aria-label="Turn right"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+      <button data-v="auto" id="autoBtn" aria-pressed="false">Auto-turn</button>
+    </div>
+    <div class="v3msg" id="v3msg" hidden>The 3D view could not start in this browser.</div>
+  </section>
+</main>
+<nav class="mnav" id="mnav" aria-label="Go to"><button type="button" data-go="design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>Design</button><button type="button" data-go="clothes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3 6l2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg>Clothes</button><button type="button" data-go="image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></svg>Picture</button><button type="button" data-go="text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4h14v2"/><path d="M12 4v16"/><path d="M9 20h6"/></svg>Text</button><button type="button" data-go="layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>Layers</button><button type="button" data-go="3d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5"/><path d="M12 12v10"/></svg>3D</button></nav>
+
+<div class="dlgwrap" id="fontDlg" hidden role="dialog" aria-modal="true" aria-labelledby="fdTitle"><div class="dlg fddlg">
+  <div class="fdhead"><h3 id="fdTitle">Fonts</h3><button type="button" id="fdClose">Close</button></div>
+  <p class="note">Tap a font to use it on your text. This window stays open, so you can try a few and compare.</p>
+  <label class="f"><span>Search</span><input type="search" id="fdQ" placeholder="graffiti, brush, pixel…" autocomplete="off" spellcheck="false"></label>
+  <div class="fdchips" id="fdLang" role="group" aria-label="Language"></div>
+  <div class="fdchips" id="fdTags" role="group" aria-label="Style"></div>
+  <div class="row"><label class="chk"><input type="checkbox" role="switch" id="fdFit"> Can write my text</label><label class="chk"><input type="checkbox" role="switch" id="fdMine"> Show my text</label><button type="button" id="fdReset" hidden>Clear filters</button></div>
+  <p class="note" id="fdCount" role="status" aria-live="polite"></p>
+  <div class="fdgrid" id="fdGrid"></div>
+  <p class="note" id="fdFoot"></p>
+</div></div>
+<div class="dlgwrap" id="fwDlg" hidden role="alertdialog" aria-modal="true" aria-labelledby="fwTitle" aria-describedby="fwText"><div class="dlg fwdlg">
+  <h3 id="fwTitle">Some fonts are not ready</h3>
+  <p class="note" id="fwText">Some letters would come out in a stand-in font, not the font you chose.</p>
+  <p class="note" id="fwList"></p>
+  <p class="note" id="fwMsg" role="status" aria-live="polite"></p>
+  <div class="row"><button type="button" class="pri" id="fwAgain">Try again</button><button type="button" id="fwGo">Make it anyway</button><button type="button" id="fwNo">Cancel</button></div>
+</div></div>
+<div class="dlgwrap" id="camDlg" hidden role="dialog" aria-modal="true" aria-labelledby="camTitle"><div class="dlg camdlg">
+  <div class="camhead"><h3 id="camTitle">Photograph real clothes</h3><button type="button" id="camClose">Close</button></div>
+  <ol class="camsteps"><li id="camS0"><b>1</b>Front</li><li id="camS1"><b>2</b>Back</li><li id="camS2"><b>3</b>Check</li></ol>
+  <p class="camwhat" id="camWhat" tabindex="-1"></p>
+  <div id="camShoot">
+    <div class="camlive" id="camLive" hidden>
+      <video id="camVid" playsinline muted autoplay></video>
+      <svg class="camguide" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M41.7 18.5Q50 26 58.3 18.5L71.7 22.7 85 36 77.5 44.3 70 39.3V83.5H30V39.3L22.5 44.3 15 36 28.3 22.7Z"/><path d="M41.7 18.5Q50 26 58.3 18.5L71.7 22.7 85 36 77.5 44.3 70 39.3V83.5H30V39.3L22.5 44.3 15 36 28.3 22.7Z"/></svg>
+    </div>
+    <div class="camrest">
+    <div class="cambar" id="camBar" hidden>
+      <label class="btn camside" for="camPick" tabindex="0" role="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></svg>Choose a picture</label>
+      <button type="button" class="camshut" id="camSnap" aria-label="Take the photo"></button>
+      <button type="button" class="camside" id="camFlip" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg>Switch camera</button>
+    </div>
+    <p class="note">Lay the clothes flat on a plain floor or bed, or hang them on a plain wall. Fill the outline.</p>
+    <div id="camFb" hidden>
+      <p class="note" id="camFbMsg"></p>
+      <div class="camfb"><label class="btn pri" for="camTake" tabindex="0" role="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.6l1.6-2.4h6.6L16.9 7h2.6A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.8" r="3.6"/></svg>Take a photo</label><label class="btn" for="camPick" tabindex="0" role="button">Choose a picture</label></div>
+    </div>
+    <input type="file" id="camTake" accept="image/*" capture="environment" hidden>
+    <input type="file" id="camPick" accept="image/*" hidden>
+    <div class="row"><button type="button" id="camSkip" hidden>Skip: the back looks like the front</button><button type="button" id="camBack" hidden>Back to the check</button></div>
+    <p class="note" id="camBusy" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <div id="camCheck" hidden>
+    <div class="camres">
+      <figure><figcaption>Front</figcaption><canvas id="camC0" width="360" height="450" role="img" aria-label="The front, cut out"></canvas><p class="camwarn" id="camW0" hidden></p>
+        <label class="f"><span>Edge</span><input type="range" id="camE0" min="-10" max="10" step="1" value="0" aria-label="Edge of the front" aria-valuetext="Middle"></label><div class="camends" id="camE0H" aria-hidden="true"><span>Looser</span><span>Tighter</span></div>
+        <button type="button" id="camR0">Retake</button></figure>
+      <figure><figcaption>Back</figcaption><canvas id="camC1" width="360" height="450" role="img" aria-label="The back, cut out"></canvas><p class="note" id="camN1" hidden>Same as the front, mirrored.</p><p class="camwarn" id="camW1" hidden></p>
+        <label class="f"><span>Edge</span><input type="range" id="camE1" min="-10" max="10" step="1" value="0" aria-label="Edge of the back" aria-valuetext="Middle"></label><div class="camends" id="camE1H" aria-hidden="true"><span>Looser</span><span>Tighter</span></div>
+        <button type="button" id="camR1">Retake</button></figure>
+    </div>
+    <p class="note" id="camGuess" role="status"></p>
+    <button type="button" class="pri wide" id="camUse">Use these photos</button>
+  </div>
+  <p class="note campriv">Your photos stay on this device.</p>
+</div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="dlgwrap" id="pmgDlg" hidden role="dialog" aria-modal="true" aria-labelledby="pmgTitle"><div class="dlg pmgdlg">
+  <div class="pmgtop">
+    <div class="pmghead"><h3 id="pmgTitle">Print methods and machines</h3><button type="button" id="pmgClose">Close</button></div>
+    <div class="pmgjump" id="pmgJump" role="group" aria-label="Go to a method"></div>
+    <p class="note" id="pmgMsg" role="status"></p>
+  </div>
+  <div class="pmgbody" id="pmgBody">
+    <p class="note">How each way of decorating clothes works, which machines do it, and what to send. Numbers are typical values from makers' sheets and print-shop guides; always test on your fabric first.</p>
+    <div class="pmglist" id="pmgList"></div>
+  </div>
+</div></div>
+<div class="dlgwrap" id="stkDlg" hidden role="dialog" aria-modal="true" aria-labelledby="stkTitle"><div class="dlg stkdlg">
+  <div class="fdhead"><h3 id="stkTitle">Stickers and shapes</h3><button type="button" id="stkClose">Close</button></div>
+  <label class="f"><span>Search</span><input type="search" id="stkQ" placeholder="heart, star, قلب…" autocomplete="off" spellcheck="false"></label>
+  <div class="fdchips" id="stkCats" role="group" aria-label="Kind"></div>
+  <details class="stkopts" id="stkOpts" open><summary><span>Colours and how it goes on the clothes</span><span class="stknow" id="stkNow"></span></summary>
+    <div class="stkbar">
+      <div><div class="mh">Colours</div>
+        <div class="fdchips" id="stkPals" role="group" aria-label="Colour set"></div>
+        <div class="stkslots" id="stkSlots" role="group" aria-label="Colour to change"></div>
+        <div class="stksw" id="stkSw" role="group" aria-label="Pick a colour"><input type="color" id="stkPick" aria-label="Any colour" title="Any colour"><button type="button" id="stkClr" hidden>Clear my colours</button></div>
+      </div>
+      <div><div class="mh">How it goes on the clothes</div>
+        <div class="fdchips" id="stkFin" role="group" aria-label="How it goes on the clothes"></div>
+        <p class="note" id="stkFinNote"></p>
+      </div>
+    </div>
+  </details>
+  <div class="row"><label class="chk"><input type="checkbox" role="switch" id="stkKeep"> Keep this window open to add more</label></div>
+  <p class="note" id="stkMsg" role="status" aria-live="polite"></p>
+  <div class="stkgrid" id="stkGrid"></div>
+  <p class="note">Every design here was drawn for this app, so it is free to print.</p>
+</div></div>
+<script src="lib/three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous" referrerpolicy="no-referrer"><\/script>')</script>
+<script>

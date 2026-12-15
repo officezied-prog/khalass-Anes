@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ecebe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<script>/* app colour: put the saved look on before the first paint (applyUI() does the same later) */
+try{const o=JSON.parse(localStorage.getItem('tee-studio-ui'))||{},r=document.documentElement,p=o.pre||{},c=p.css||{},t=p.tc||[];if(/^(light|dark)$/.test(o.ui))r.style.colorScheme=o.ui;
+ for(const k in c)if(/^--[\w-]+$/.test(k)&&/^[\w#(), .%-]+$/.test(c[k]))r.style.setProperty(k,c[k]);
+ document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>{if(/^#[0-9a-f]{6}$/i.test(t[i]))m.content=t[i]})}catch(e){}</script>
+<title>Khalass</title>
+<meta name="claude:search" content="A 3D clothing design studio for T-shirts, hoodies, long sleeves, polos, sweatshirts and tank tops. Pick a garment, or upload front and back photos of real clothes to take their shape and save it as a new kind, change its colour, add pictures and text in any language including Japanese, Chinese and Arabic, find ideas online and let Claude make a new design in a similar style, then turn the finished piece around in 3D. Works like an online custom T-shirt mockup maker and saves print files, preview pictures and project files.">
+<script src="fonts/catalog.js"></script>
+<style>
