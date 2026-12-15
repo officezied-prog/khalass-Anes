@@ -47,6 +47,8 @@ function buildClothesUI(){
    kinds=kinds.filter(o=>o.id!==k.id);storeKinds();if(S.type==='k:'+k.id){if(k.spec)S.type='custom';else{S.type='tshirt';S.spec=presetSpec('tshirt',S.spec.size)}}kC={id:null};gKey=null;rebuild();buildClothesUI();commit();syncClothes();toast('Deleted "'+k.name+'"')};
   wrap.append(b,del);tw.append(wrap)}
  const sw=$('sw');sw.replaceChildren();for(const[c,n]of SW){const b=document.createElement('button');b.style.background=c;b.dataset.c=c;b.title=n;b.setAttribute('aria-label',n);b.onclick=()=>setColor(c);sw.append(b)}
+ const qs=$('qswRow');qs.replaceChildren();for(const[c,n]of SW){const b=document.createElement('button');b.type='button';b.style.background=c;b.dataset.c=c;b.title=n;b.setAttribute('aria-label',n);b.onclick=()=>setColor(c);qs.append(b)}
+ $('qswAny').oninput=e=>setColor(e.target.value);
  const ik=$('ideaKind'),iv=ik.value;ik.replaceChildren();const opt=(v,n)=>{const o=document.createElement('option');o.value=v;o.textContent=n;ik.append(o)};
  opt('','The clothes I have now');for(const t in PRE)opt(t,PRE[t].name);for(const k of kinds)opt('k:'+k.id,k.name+' (mine)');ik.value=[...ik.options].some(o=>o.value===iv)?iv:''}
 /* the shape maker and the photo questions are built once */
@@ -133,7 +135,7 @@ function syncClothes(){
  document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===S.mode));
  $('shapeBox').hidden=S.mode!=='shape';$('photoBox').hidden=S.mode!=='photo';
  document.querySelectorAll('#types button').forEach(b=>b.classList.toggle('on',b.dataset.type===S.type));
- document.querySelectorAll('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.c===S.color));
+ document.querySelectorAll('#sw button,#qswRow button').forEach(b=>b.classList.toggle('on',b.dataset.c===S.color));$('qswAny').value=S.color;
  $('gColor').value=S.color;if(document.activeElement!==$('gHex'))$('gHex').value=String(S.colorCode||'').slice(0,40)||S.color.toUpperCase();
  $('gTol').value=S.tol;$('gTolO').textContent=S.tol;$('gKeep').checked=S.keep;
  document.querySelectorAll('#lookSeg button').forEach(b=>b.classList.toggle('on',b.dataset.look===S.look));
@@ -203,6 +205,7 @@ document.addEventListener('keydown',e=>{
  const t=e.target;if(t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;
  const L=cur(),mod=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
  if(mod&&k==='z'){e.preventDefault();e.shiftKey?$('redo').click():$('undo').click();return}
+ if(mod&&k==='y'){e.preventDefault();$('redo').click();return}
  if(mod&&k==='y'){e.preventDefault();$('redo').click();return}
  if(!L)return;
  if(mod&&k==='d'){e.preventDefault();act('dup');return}
