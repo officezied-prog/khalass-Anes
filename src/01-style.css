@@ -482,3 +482,22 @@ p.warn{display:block}
 @media(max-width:480px){.lsohead{gap:4px 6px}.lsohead h3{font-size:14px}.lsohead h3 svg{display:none}.lsohb{gap:5px}.lsohb button{min-height:40px;padding:0 10px}.lsohb .lsoic{width:40px}}
 @media(max-width:760px) and (max-height:620px){.lsoside{max-height:52vh}}
 @media(max-height:520px) and (min-width:600px){.lsodlg{grid-template-columns:minmax(0,1fr) 290px}.lsotools button{min-height:52px}}
+/* tx2: text effects (Selected text pane) */
+.tx2{margin:10px 0 8px;padding:2px 12px 6px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.tx2 h4{margin:10px 0 2px;font-size:14px;color:var(--ink)}
+.tx2pre{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 6px}
+.tx2pre button{flex-direction:column;justify-content:flex-start;min-height:72px;height:auto;padding:4px 3px 5px;gap:3px;font-size:11.5px;line-height:1.15;font-weight:600;white-space:normal;background:var(--panel)}
+.tx2pre canvas{width:100%;height:36px;display:block;border-radius:6px;flex:none}
+.tx2pre button[aria-current=true]{border:2px solid var(--acc);padding:3px 2px 4px}
+.tx2off{min-height:40px;margin:0 0 6px;background:var(--panel)}
+.tx2d{border-top:1px solid var(--line)}
+.tx2d>summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink);list-style:none}
+.tx2d>summary::-webkit-details-marker{display:none}
+.tx2d>summary::before{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin:0 3px 0 1px;flex:none}
+.tx2d[open]>summary::before{transform:rotate(45deg)}
+.tx2s{margin-left:auto;color:var(--mute);font-weight:500;font-size:13px;text-align:right}
+.tx2d select,.tx2d input[type=color]{background:var(--panel)}
+.tx2d .note{margin:4px 0 10px}
+.tx2d .chk{margin-top:2px}
+.tx2dir{color:var(--mute);font-weight:500}
+.tx2row{display:flex;gap:8px;align-items:flex-end}.tx2row>.f{flex:1}.tx2row>button{flex:none;margin-bottom:10px;background:var(--panel)}

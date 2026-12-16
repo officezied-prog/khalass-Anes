@@ -48,9 +48,9 @@ function renderText(L,q){
   lines.forEach((l,i)=>items.push({s:l,x:L.align==='left'?pad:L.align==='right'?w-pad:w/2,y:pad+lh*(i+.5),r:0,a:L.align==='left'?'left':L.align==='right'?'right':'center',ls:true}));
  }
  const c=cv(Math.min(w,8000),Math.min(h,8000)),x=c.getContext('2d');
- const passes=[];if(L.shadow)passes.push('sh');if(lw>0)passes.push('st');passes.push('fi');
+ const passes=[];if(L.shadow)passes.push('sh');if(lw>0)passes.push('st');tx2Passes(L,passes);passes.push('fi');
  for(const ps of passes){x.save();if(ps==='sh'){x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=px*.12;x.shadowOffsetY=px*.06;x.shadowOffsetX=px*.03}
-  for(const it of items){x.save();setup(x,it.ls);x.textAlign=it.a;x.translate(it.x,it.y);if(it.r)x.rotate(it.r);if(ps==='st'){x.lineWidth=lw*2;x.strokeStyle=L.stroke;x.strokeText(it.s,0,0)}else{x.fillStyle=L.color;x.fillText(it.s,0,0)}x.restore()}
+  for(const it of items){x.save();setup(x,it.ls);x.textAlign=it.a;x.translate(it.x,it.y);if(it.r)x.rotate(it.r);if(tx2Draw(x,L,it,ps,lw,px)){x.restore();continue}if(ps==='st'){x.lineWidth=lw*2;x.strokeStyle=L.stroke;x.strokeText(it.s,0,0)}else{x.fillStyle=L.color;x.fillText(it.s,0,0)}x.restore()}
   x.restore()}
  if(!L.vertical&&Math.abs(L.arc||0)>=2&&(rtl||lines.length>1)){const amp=c.width*clamp(Math.abs(L.arc),2,340)/340*.35,o=cv(c.width,c.height+amp),ox=o.getContext('2d'),up=L.arc>0;
   for(let i=0;i<c.width;i+=2){const t=(i+1)/c.width*2-1;ox.drawImage(c,i,0,2,c.height,i,up?amp*t*t:amp*(1-t*t),2,c.height)}return tfxWarp(L,o)}
@@ -165,7 +165,7 @@ function commit(){clearTimeout(ct);const s=snap();if(hist[hpos]===s)return;hist.
 function commitSoon(){clearTimeout(ct);ct=setTimeout(commit,400)}
 function restore(s){const o=JSON.parse(s);Object.assign(S,o);S.color=/^#[0-9a-f]{6}$/i.test(String(o.color))?String(o.color).toLowerCase():'#19191b';S.colorCode=typeof o.colorCode==='string'?o.colorCode.slice(0,40):'';S.look=o.look==='clean'?'clean':'photo';S.photos={...o.photos};S.layers=o.layers.map(l=>pmCleanL({...l}));
  if(!(typeof S.type==='string'&&(PRE[S.type]||S.type==='custom'||kindOf(S.type))))S.type='tshirt';S.spec=normSpec(o.spec,S.type);S.info=normInfo(o.info);S.fabric=fabOf(o.fabric)?o.fabric:'cotton';S.pm=PM.some(p=>p[0]===o.pm)?o.pm:'dtg';S.fabAuto=o.fabAuto!==false;S.blk=blkClean(o.blk);
- stkClean();hqRestore(o);lsoRestore(o);if(!cur())selId=null;gKey=null;$('puff').value=S.puff;rebuild();dirty('front');dirty('back');syncAll()}
+ stkClean();hqRestore(o);lsoRestore(o);tx2Restore(o);if(!cur())selId=null;gKey=null;$('puff').value=S.puff;rebuild();dirty('front');dirty('back');syncAll()}
 function updUndo(){$('undo').disabled=hpos<=0;$('redo').disabled=hpos>=hist.length-1}
 $('undo').onclick=()=>{commit();if(hpos>0){hpos--;restore(hist[hpos]);updUndo()}};
 $('redo').onclick=()=>{if(hpos<hist.length-1){hpos++;restore(hist[hpos]);updUndo()}};

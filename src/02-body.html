@@ -407,6 +407,73 @@
           <label class="chk"><input type="checkbox" data-p="shadow"> Shadow</label>
           <label class="chk"><input type="checkbox" data-p="vertical"> Vertical (縦書き)</label>
         </div>
+        <div class="tx2" id="tx2Box" role="group" aria-labelledby="tx2H">
+          <h4 id="tx2H">Effects</h4>
+          <p class="note">Tap a look to try it on. Change it in the parts below, or go back with No effects.</p>
+          <div class="tx2pre" id="tx2Pre" role="group" aria-label="Ready-made looks">
+            <button type="button" data-tx2="neon"><canvas aria-hidden="true"></canvas><span>Neon</span></button>
+            <button type="button" data-tx2="gold3d"><canvas aria-hidden="true"></canvas><span>Gold 3D</span></button>
+            <button type="button" data-tx2="chrome"><canvas aria-hidden="true"></canvas><span>Chrome</span></button>
+            <button type="button" data-tx2="sunset"><canvas aria-hidden="true"></canvas><span>Retro sunset</span></button>
+            <button type="button" data-tx2="varsity"><canvas aria-hidden="true"></canvas><span>Varsity</span></button>
+            <button type="button" data-tx2="comic"><canvas aria-hidden="true"></canvas><span>Comic pop</span></button>
+            <button type="button" data-tx2="worn"><canvas aria-hidden="true"></canvas><span>Vintage worn</span></button>
+            <button type="button" data-tx2="ice"><canvas aria-hidden="true"></canvas><span>Ice</span></button>
+          </div>
+          <button type="button" class="wide tx2off" id="tx2Off">No effects</button>
+          <details class="tx2d" id="tx2dFill"><summary>Fill<span class="tx2s" id="tx2sFill"></span></summary>
+            <label class="f"><span>Fill</span><select data-p="txFill" id="tx2Fill"><option value="solid">One colour</option><optgroup label="Your colours"><option value="linear">Straight gradient</option><option value="radial">Round gradient (from the middle)</option></optgroup><optgroup label="Ready-made"><option value="gold">Gold</option><option value="chrome">Silver chrome</option><option value="sunset">Sunset</option><option value="ocean">Ocean</option><option value="fire">Fire</option><option value="rainbow">Rainbow</option><option value="pastel">Pastel</option></optgroup></select></label>
+            <div id="tx2GradR">
+              <p class="note">Colour 1 is the Colour above.</p>
+              <label class="f"><span>Colour 2</span><input type="color" data-p="txC2"></label>
+              <label class="chk"><input type="checkbox" data-p="txMid"> Add a middle colour</label>
+              <label class="f" id="tx2C3R"><span>Middle colour</span><input type="color" data-p="txC3"></label>
+            </div>
+            <label class="f" id="tx2AngR"><span><span>Direction <span class="tx2dir" id="tx2AngW"></span></span><output data-u="°"></output></span><input type="range" min="0" max="359" step="1" data-p="txAng" aria-label="Fill direction"></label>
+            <p class="note" id="tx2ReadyN" hidden>This fill has its own colours. Choose One colour to use the text's Colour again. Gold and chrome shine on every line.</p>
+            <p class="note">A fill with more than one colour prints with DTG, DTF or sublimation, not with vinyl, embroidery or foil.</p>
+          </details>
+          <details class="tx2d" id="tx2dGlow"><summary>Glow<span class="tx2s" id="tx2sGlow"></span></summary>
+            <label class="f"><span>Size (0 = no glow) <output data-u="%"></output></span><input type="range" min="0" max="100" step="1" data-p="txGlow" aria-label="Glow size"></label>
+            <div class="two">
+              <label class="f"><span>Glow colour</span><input type="color" data-p="txGlowC"></label>
+              <label class="f"><span>Strength <output data-u="%"></output></span><input type="range" min="0" max="100" step="1" data-p="txGlowA" aria-label="Glow strength"></label>
+            </div>
+            <label class="chk"><input type="checkbox" data-p="txCore"> Bright core, like a neon tube</label>
+            <p class="note">A glow is soft ink: it prints with DTG, DTF or sublimation, not with screen print, vinyl or embroidery.</p>
+          </details>
+          <details class="tx2d" id="tx2dO2"><summary>Outline 2<span class="tx2s" id="tx2sO2"></span></summary>
+            <label class="f"><span>Width (0 = none) <output></output></span><input type="range" min="0" max="30" step="1" data-p="txO2" aria-label="Outline 2 width"></label>
+            <label class="f"><span>Colour of outline 2</span><input type="color" data-p="txO2C"></label>
+            <p class="note">A second outline around the first one, like college letters.</p>
+          </details>
+          <details class="tx2d" id="tx2d3d"><summary>3D<span class="tx2s" id="tx2s3d"></span></summary>
+            <label class="f"><span>Look</span><select data-p="tx3dT"><option value="block">Solid 3D block</option><option value="long">Long shadow (flat, fades out)</option></select></label>
+            <label class="f"><span>Depth (0 = flat) <output data-u="%"></output></span><input type="range" min="0" max="150" step="1" data-p="tx3d" aria-label="3D depth"></label>
+            <label class="f"><span><span>Direction <span class="tx2dir" id="tx23dW"></span></span><output data-u="°"></output></span><input type="range" min="0" max="359" step="1" data-p="tx3dA" aria-label="3D direction"></label>
+            <div class="two">
+              <label class="f"><span>Side colour</span><input type="color" data-p="tx3dC"></label>
+              <label class="f"><span><span id="tx2ShdL">Shading</span> <output data-u="%"></output></span><input type="range" min="0" max="100" step="1" data-p="tx3dS" aria-label="3D shading"></label>
+            </div>
+          </details>
+          <details class="tx2d" id="tx2dSh"><summary>Shadow<span class="tx2s" id="tx2sSh"></span></summary>
+            <label class="chk"><input type="checkbox" data-p="shadow"> Shadow on</label>
+            <label class="f"><span>Distance <output data-u="%"></output></span><input type="range" min="0" max="60" step="1" data-p="txShD" aria-label="Shadow distance"></label>
+            <label class="f"><span><span>Direction <span class="tx2dir" id="tx2ShW"></span></span><output data-u="°"></output></span><input type="range" min="0" max="359" step="1" data-p="txShA" aria-label="Shadow direction"></label>
+            <label class="f"><span>Softness (0 = sharp) <output data-u="%"></output></span><input type="range" min="0" max="60" step="1" data-p="txShB" aria-label="Shadow softness"></label>
+            <div class="two">
+              <label class="f"><span>Shadow colour</span><input type="color" data-p="txShC"></label>
+              <label class="f"><span>Strength <output data-u="%"></output></span><input type="range" min="0" max="100" step="1" data-p="txShO" aria-label="Shadow strength"></label>
+            </div>
+            <button type="button" class="wide" id="tx2ShReset">Back to the classic shadow</button>
+            <p class="note">A sharp shadow prints with any method. A soft one needs DTG, DTF or sublimation.</p>
+          </details>
+          <details class="tx2d" id="tx2dWorn"><summary>Worn look<span class="tx2s" id="tx2sWorn"></span></summary>
+            <label class="f"><span>Amount (0 = like new) <output data-u="%"></output></span><input type="range" min="0" max="100" step="1" data-p="txWorn" aria-label="Worn amount"></label>
+            <div class="tx2row"><label class="f"><span>Pattern <output></output></span><input type="range" min="1" max="999" step="1" data-p="txSeed" aria-label="Worn pattern number"></label><button type="button" id="tx2Shuf">New pattern</button></div>
+            <p class="note">Takes ink away in cracks and worn patches, like an old washed print. The print file gets the same pattern.</p>
+          </details>
+        </div>
         <label class="f"><span>Curve <output data-u="°"></output></span><input type="range" min="-270" max="270" data-p="arc"></label>
         <p class="note">Curve bends the text. For Arabic and for several lines it bends the whole block, so the letters stay joined.</p>
         <label class="f"><span>Shape</span><select data-p="fx" id="tfxSel"><option value="none">None (straight)</option><option value="wave">Wave</option><option value="rise">Rise</option><option value="angle">Slant</option><option value="flag">Flag</option><option value="bulge">Bulge (big middle)</option><option value="pinch">Pinch (small middle)</option><option value="circle">Circle (badge)</option></select></label>

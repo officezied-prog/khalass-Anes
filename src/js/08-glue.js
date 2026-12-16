@@ -94,6 +94,7 @@ function printCheck(sides=['front','back']){
   if(m==='scr'||m==='emb'){const k=pckInks(sd);
    if(k>6)add(sd,null,'warn',m==='scr'?`About ${k} colours. Screen print needs one screen per colour, so this will cost more. Photos and colour fades are usually printed with DTG or DTF.`:`About ${k} colours. Embroidery usually allows up to 6 thread colours.`,m==='scr'?pckAltInk():null)}
   if(!noS.includes(sd)&&!out.slice(n0).some(i=>i.level!=='ok'))add(sd,null,'ok',`No problems found in the design (${ls.length} ${ls.length>1?'parts':'part'}).`)}
+ try{tx2Pck(sides,out,add)}catch(e){console.error(e)}
  try{blkPck(sides,out,add)}catch(e){console.error(e)}
  return out.sort((a,b)=>PCK_RANK[a.level]-PCK_RANK[b.level])}
 /* the dialog (made on first use) */

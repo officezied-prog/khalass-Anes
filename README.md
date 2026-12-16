@@ -26,6 +26,7 @@ A browser app for designing clothes and seeing them in 3D.
 - **All sizes**: see the design on every size from XS to 3XL at the same scale, choose how the design changes between sizes (same size in cm, grow with the chest, fit each print area), and save the print files for all sizes in one ZIP.
 - **History**: the app keeps your last 10 versions in the browser by itself; restore one or compare it with the design on screen.
 - **Text shapes**: wave, rise, flag, bulge, pinch, circle (badge) and slant, with an amount slider, for every language including Arabic and Japanese.
+- **Text effects**: one-tap looks (Neon, Gold 3D, Chrome, Retro sunset, Varsity, Comic pop, Vintage worn, Ice) and a fold-open Effects box: gradient and ready-made fills, glow, second outline, 3D depth, shadow and a worn print look.
 - **My product codes**: a list of shop barcodes linked to garments, with import and export as CSV. EAN-13, EAN-8, UPC-A and UPC-E numbers are checked, and GS1 web links are read (never opened).
 - **Browse fabrics**: a picture grid of all fabrics in the garment's colour, with filters (group, weight, stretch, good for my print method), search, and typical press and wash tips.
 - **Ideas**: search Google Images, Pinterest, Behance or Dribbble, bring a picture back, and get quick versions of it. On claude.ai, Claude can draw a new original design in a similar style and put it on the clothes you choose.

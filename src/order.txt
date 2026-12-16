@@ -19,5 +19,6 @@ js/15-sticker-library.js
 js/16-stickers.js
 js/17-hq-print-files.js
 js/18-cut-out.js
+js/19-text-effects.js
 js/99-start.js
 99-tail.html
