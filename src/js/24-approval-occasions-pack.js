@@ -72,12 +72,12 @@ function apvOpen(){$('expMenu').open=false;if(!$('apvDlg')){const d=document.cre
 async function apvHtml(){await fontsReady();const f=pkFacts(),img=apvCard().toDataURL('image/jpeg',.9),tel=String($('apvTel').value||'').replace(/\D/g,'').slice(0,15),note=String($('apvNote').value||'').slice(0,140);
  const ref=[f.o&&f.o.no,f.kind,f.colour].filter(Boolean).join(' · '),wa=t=>tel?`https://wa.me/${tel}?text=${encodeURIComponent(t)}`:'';
  const ok=wa(`I approve the design (${ref}).`),chg=wa(`I want changes to the design (${ref}): `);
- const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Design for approval</title>
+ const html=`<\!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Design for approval</title>
 <style>body{margin:0;font-family:system-ui,sans-serif;background:#f6f4f0;color:#1b1b1f}main{max-width:640px;margin:auto;padding:16px}img{width:100%;border-radius:12px;display:block}
-p{font-size:16px;line-height:1.5}.b{display:block;text-align:center;padding:16px;border-radius:12px;font-weight:700;font-size:18px;text-decoration:none;margin:12px 0}.y{background:#1f9d55;color:#fff}.n{background:#fff;color:#1b1b1f;border:2px solid #1b1b1f}</style></head>
-<body><main><img src="${img}" alt="The design for approval">${note?`<p dir="auto">${apvEsc(note)}</p>`:''}
+p{font-size:16px;line-height:1.5}.b{display:block;text-align:center;padding:16px;border-radius:12px;font-weight:700;font-size:18px;text-decoration:none;margin:12px 0}.y{background:#1f9d55;color:#fff}.n{background:#fff;color:#1b1b1f;border:2px solid #1b1b1f}</style>
+<main><img src="${img}" alt="The design for approval">${note?`<p dir="auto">${apvEsc(note)}</p>`:''}
 ${ok?`<a class="b y" href="${apvEsc(ok)}" rel="noopener">I approve</a><a class="b n" href="${apvEsc(chg)}" rel="noopener">I want changes</a>`:'<p>Reply to the message with OK to approve, or write what to change.</p>'}
-<p style="font-size:13px;color:#666">Colours on screens can look a little different from the printed clothes.</p></main></body></html>`;
+<p style="font-size:13px;color:#666">Colours on screens can look a little different from the printed clothes.</p></main>`;
  saveBlob('design-for-approval.html',new Blob([html],{type:'text/html'}))}
 $('pkZip').onclick=pkZip;$('apvBtn').onclick=apvOpen;
 
