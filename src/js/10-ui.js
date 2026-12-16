@@ -218,7 +218,7 @@ document.addEventListener('paste',e=>{const t=e.target;if(t.closest&&t.closest('
 
 /* ---------- ideas ---------- */
 const SEARCH=[['Google Images','https://www.google.com/search?tbm=isch&q='],['Pinterest','https://www.pinterest.com/search/pins/?q='],['Behance','https://www.behance.net/search/projects?search='],['Dribbble','https://dribbble.com/search/']];
-function showLinks(q){const box=$('srchLinks');box.replaceChildren();for(const[n,u]of SEARCH){const a=document.createElement('a');a.href=u+encodeURIComponent(q);a.target='_blank';a.rel='noopener';a.textContent='Open '+n;box.append(a)}}
+function showLinks(q){const box=$('srchLinks');box.replaceChildren();for(const[n,u]of SEARCH){const a=document.createElement('a');a.href=u+encodeURIComponent(q)+(n==='Google Images'&&$('webFree').checked?'&tbs=sur:cl':'');a.target='_blank';a.rel='noopener';a.textContent='Open '+n;box.append(a)}}
 $('q').addEventListener('input',e=>showLinks(e.target.value.trim()||'t-shirt design'));
 $('srch').addEventListener('submit',e=>{e.preventDefault();showLinks($('q').value.trim()||'t-shirt design');const a=$('srchLinks').firstChild;if(a)a.click()});
 showLinks('t-shirt design');
@@ -230,7 +230,36 @@ async function setRef(f){
  $('refImg').src=url;$('refImg').hidden=false;$('refTxt').textContent='Choose another picture';$('refBox').hidden=false;aiResult=null;$('aiOut').hidden=true;$('aiMsg').textContent='';
  buildVariants();setTab('ideas')}
 $('refFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)setRef(f)});
-const rd=$('refDrop');rd.addEventListener('dragover',e=>{e.preventDefault();rd.classList.add('over')});rd.addEventListener('dragleave',()=>rd.classList.remove('over'));rd.addEventListener('drop',e=>{e.preventDefault();rd.classList.remove('over');const f=[...e.dataTransfer.files].find(f=>f.type.startsWith('image/'));if(f)setRef(f)});
+const rd=$('refDrop');rd.addEventListener('dragover',e=>{e.preventDefault();rd.classList.add('over')});rd.addEventListener('dragleave',()=>rd.classList.remove('over'));rd.addEventListener('drop',e=>{e.preventDefault();rd.classList.remove('over');const f=[...e.dataTransfer.files].find(f=>f.type.startsWith('image/'));if(f)setRef(f);else webFromDrop(e.dataTransfer)});
+/* ---- pictures from the internet: dragged links, the Paste button, the paste box, who owns it ---- */
+function webMsg(m){$('webMsg').textContent=m||''}
+const WEB_HELP='The site did not let the picture be taken this way. Right-click it (on a phone: press and hold), choose "Copy image", then press "Paste picture". Or save it and use "Choose a picture".';
+async function webPic(u){
+ u=String(u||'').trim();if(!/^(https:\/\/|data:image\/)/i.test(u)||u.length>8e7){webMsg(WEB_HELP);return false}
+ webMsg('Getting the picture…');
+ try{const r=await fetch(u,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer'});const b=await r.blob();
+  if(!r.ok||!b.type.startsWith('image/')||b.size>6e7)throw 0;
+  await setRef(new File([b],'picture.'+(b.type.split('/')[1]||'png').replace(/[^a-z0-9]/gi,'').slice(0,5),{type:b.type}));webMsg('');return true}
+ catch(e){webMsg(WEB_HELP);return false}}
+function webFromDrop(dt){if(!dt)return false;
+ let u=(dt.getData('text/uri-list')||'').split(/\r?\n/).find(l=>l&&!l.startsWith('#'));
+ const h=dt.getData('text/html');if(h){const d=new DOMParser().parseFromString(h,'text/html'),im=d.querySelector('img[src]');if(im)u=im.getAttribute('src')}
+ if(!u)u=(dt.getData('text/plain')||'').trim();
+ if(!u){webMsg(WEB_HELP);return false}webPic(u);return true}
+$('webFree').addEventListener('change',()=>showLinks($('q').value.trim()||'t-shirt design'));
+$('refPaste').onclick=async()=>{webMsg('');
+ try{if(!navigator.clipboard||!navigator.clipboard.read)throw 0;const items=await navigator.clipboard.read();
+  for(const it of items){const ty=it.types.find(t=>t.startsWith('image/'));if(ty){const b=await it.getType(ty);await setRef(new File([b],'pasted.'+ty.split('/')[1],{type:ty}));return}}
+  for(const it of items)if(it.types.includes('text/plain')){const t=await(await it.getType('text/plain')).text();if(/^(https:|data:image)/i.test(t.trim())){webPic(t);return}}
+  webMsg('There is no picture copied yet. Copy a picture first ("Copy image"), then press Paste picture.')}
+ catch(e){webMsg('This browser did not let the app read the copied picture. Press Ctrl+V now, or on a phone press and hold the paste box and choose Paste.');$('refPasteBox').focus()}};
+const pb=$('refPasteBox');
+pb.addEventListener('paste',e=>{e.preventDefault();e.stopPropagation();const f=[...(e.clipboardData?.files||[])].find(f=>f.type.startsWith('image/'));if(f){setRef(f);webMsg('');return}
+ const h=e.clipboardData?.getData('text/html')||'',m=h&&new DOMParser().parseFromString(h,'text/html').querySelector('img[src]');const t=m?m.getAttribute('src'):(e.clipboardData?.getData('text/plain')||'');
+ if(t)webPic(t);else webMsg('There is no picture copied yet. Copy a picture first ("Copy image").')});
+pb.addEventListener('input',()=>{pb.textContent=''});pb.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)&&e.key.length===1)e.preventDefault()});
+$('webMine').onclick=()=>{const a=$('aiBox');(a&&!a.hidden?a:$('vars')).scrollIntoView({behavior:'smooth',block:'start'});if(a&&!a.hidden)setTimeout(()=>$('aiWant').focus(),400)};
+$('webFreeOk').onclick=()=>{$('vars').scrollIntoView({behavior:'smooth',block:'center'});toast('Pick a version below to put it on the clothes.')};
 function pixelMap(c,fn){const o=cv(c.width,c.height),x=o.getContext('2d');x.drawImage(c,0,0);const d=x.getImageData(0,0,o.width,o.height);fn(d.data);x.putImageData(d,0,0);return o}
 function filtered(c,f,flip){const o=cv(c.width,c.height),x=o.getContext('2d');x.filter=f;if(flip){x.translate(o.width,0);x.scale(-1,1)}x.drawImage(c,0,0);return o}
 function buildVariants(){

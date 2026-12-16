@@ -297,12 +297,24 @@
         <input type="search" id="q" placeholder="vintage car t-shirt" aria-label="Search words">
         <button class="pri">Search</button>
       </form>
+      <label class="chk"><input type="checkbox" id="webFree"> Google Images: only pictures free to use (Creative Commons)</label>
       <div class="links" id="srchLinks"></div>
-      <p class="note">Search opens in a new tab. Save a picture you like, then bring it here.</p>
+      <details class="mx webhow"><summary>How to bring a picture you like here</summary>
+        <p><b>Computer:</b> put Google Images and this window side by side. Drag the picture you like onto the box below (or onto the clothes). Or right-click it, choose "Copy image", come back and press "Paste picture".</p>
+        <p><b>Phone:</b> press and hold the picture, choose "Copy image" (or "Download image"). Come back, then press "Paste picture", or press and hold the paste box and choose Paste. A downloaded picture: "Choose a picture".</p>
+        <p>Open the picture large first (tap it in Google Images) so you copy the big one, not the small preview.</p>
+      </details>
       <h3>Bring the picture here</h3>
       <label class="ref" id="refDrop" for="refFile"><img id="refImg" alt="Reference picture" hidden><span id="refTxt">Choose a picture, drop it here, or paste it (Ctrl+V)</span></label>
       <input type="file" id="refFile" accept="image/*" hidden>
+      <div class="row webrow"><button type="button" class="pri" id="refPaste">Paste picture</button><div class="webpaste" id="refPasteBox" contenteditable="true" role="textbox" aria-label="Paste box: press and hold, then Paste" data-ph="Or press and hold here, then Paste"></div></div>
+      <p class="note" id="webMsg" role="status"></p>
       <div id="refBox" hidden>
+        <div class="webown" id="webOwn">
+          <h3>Who owns this picture?</h3>
+          <p class="note">Most pictures on the internet belong to the person or company who made them. Printing them on clothes you sell needs their permission.</p>
+          <div class="row"><button type="button" class="pri" id="webMine" style="flex:1">Make my own design like this</button><button type="button" id="webFreeOk" style="flex:1">It is mine or free to use</button></div>
+        </div>
         <h3>Put it on</h3>
         <div class="two">
           <label class="f"><span>Clothes</span><select id="ideaKind"></select></label>

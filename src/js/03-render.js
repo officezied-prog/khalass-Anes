@@ -155,7 +155,7 @@ ed.addEventListener('pointerup',endDrag);ed.addEventListener('pointercancel',end
 ed.addEventListener('lostpointercapture',e=>{if(tp.has(e.pointerId)||(drag&&drag.pid===e.pointerId))endDrag(e)});
 ew.addEventListener('dragover',e=>{e.preventDefault();ew.classList.add('over')});
 ew.addEventListener('dragleave',()=>ew.classList.remove('over'));
-ew.addEventListener('drop',e=>{e.preventDefault();ew.classList.remove('over');for(const f of e.dataTransfer.files)if(f.type.startsWith('image/'))addImageFile(f)});
+ew.addEventListener('drop',e=>{e.preventDefault();ew.classList.remove('over');let n=0;for(const f of e.dataTransfer.files)if(f.type.startsWith('image/')){addImageFile(f);n++}if(!n&&typeof webFromDrop==='function'&&webFromDrop(e.dataTransfer))setTab('ideas')});
 
 /* ---------- history ---------- */
 const hist=[];let hpos=-1,ct=0;

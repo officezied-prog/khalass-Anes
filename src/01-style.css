@@ -256,6 +256,13 @@ p.warn{display:block}
 .ref{display:grid;place-items:center;gap:8px;min-height:140px;border:2px dashed var(--line);border-radius:12px;background:var(--soft);cursor:pointer;padding:10px;text-align:center;font-size:14px;font-weight:600;color:var(--mute)}
 .ref.over,.ref:hover{border-color:var(--acc)}
 .ref img{max-width:100%;max-height:200px;border-radius:8px}
+.webrow{margin-top:8px;align-items:stretch}
+.webpaste{flex:1;min-height:40px;border:1px dashed var(--line);border-radius:10px;padding:9px 10px;font-size:13px;overflow:hidden;white-space:nowrap;color:transparent;caret-color:transparent}
+.webpaste:empty::before{content:attr(data-ph);color:var(--ink);opacity:.6}
+.webpaste:focus{outline:2px solid var(--acc)}
+.webown{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:var(--soft)}
+.webown h3{margin-top:0}
+.webhow p{font-size:13px;margin:6px 0}
 .vars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .vars button{flex-direction:column;min-height:0;padding:6px;font-size:12px;gap:4px;background:var(--soft)}
 .vars img{width:100%;aspect-ratio:1;object-fit:contain;background:repeating-conic-gradient(var(--line) 0 25%,transparent 0 50%) 0 0/14px 14px;border-radius:6px}
