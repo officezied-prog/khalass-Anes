@@ -19,6 +19,7 @@
         <label class="chk"><input type="checkbox" id="bgShot" checked> Use it in saved pictures</label>
       </div>
     </details>
+    <button type="button" id="lblBtn" aria-haspopup="dialog" title="Brand labels, care labels, size labels and hang tags">Labels</button>
     <label class="btn" for="openFile">Open project</label>
     <input type="file" id="openFile" accept=".json,application/json" hidden>
     <button id="saveProj">Save project</button>
@@ -753,6 +754,117 @@
       <button type="button" class="wide" id="lsoClear">Start again</button>
       <p class="note lsokeys">Keys: Enter = done, Esc = cancel, Ctrl+Z = undo, Ctrl+Y = redo, hold Space and drag = move, + and − = zoom, 0 = fit.</p>
     </details>
+  </div>
+</div></div>
+<div class="dlgwrap" id="lblDlg" hidden role="dialog" aria-modal="true" aria-labelledby="lblTitle"><div class="dlg lbldlg">
+  <div class="fdhead"><h3 id="lblTitle">Labels and tags</h3><button type="button" id="lblClose">Close</button></div>
+  <div class="lbltypes" id="lblTypes" role="tablist" aria-label="Kind of label"></div>
+  <div class="lblbody" id="lblBody" role="tabpanel">
+    <div class="lblleft">
+      <div class="lblview" id="lblView"><canvas id="lblCv" width="10" height="10" role="img" aria-label="Preview of the label"></canvas><button type="button" id="lblZoom" class="lblzoom" aria-pressed="false">Zoom in</button></div>
+      <p class="note lbldims" id="lblDims"></p>
+      <div class="row"><label class="chk"><input type="checkbox" id="lblUse"> <span id="lblUseT">Make this label</span></label></div>
+      <p class="note" id="lblWhere"></p>
+      <ul class="lblwarn" id="lblWarn" role="status" aria-live="polite"></ul>
+      <details class="lblsave" id="lblSaveOne" open><summary>Save this label</summary>
+        <div class="row"><label class="f lblsm"><span>Sharpness</span><select id="lblDpi"><option value="300">300 dots per inch</option><option value="600">600 dots per inch</option></select></label></div>
+        <div class="row"><button type="button" id="lblPng">Picture (PNG)</button><button type="button" id="lblSvg">Drawing (SVG)</button></div>
+        <p class="note">Real size. The SVG drawing keeps the letters and symbols sharp at any size and has the cut and fold lines in pink on their own layer.</p>
+        <div id="lblNeckBox" hidden>
+          <div class="mh">Printed neck label</div>
+          <label class="f"><span>Top edge below the neck seam <output id="lblGapO">1.5 cm</output></span><input type="range" id="lblGap" min="1" max="3" step="0.5" value="1.5"></label>
+          <div class="row"><button type="button" id="lblNeckPut" class="pri">Put it on the clothes</button><button type="button" id="lblNeckFile">Save the print file</button></div>
+          <p class="note">It goes on the back, inside, centred under the neck seam, as its own picture layer you can move.</p>
+        </div>
+      </details>
+      <details class="lblsave" id="lblSheet"><summary>Print sheet (PDF)</summary>
+        <p class="note">Every label you make, at real size, packed on sheets of paper, with cut lines. Print at 100% (not “fit to page”).</p>
+        <div class="lblcounts" id="lblCounts" role="group" aria-labelledby="lblCountsT"><div class="mh" id="lblCountsT">How many clothes of each size</div><div class="lblcgrid" id="lblCGrid"></div></div>
+        <button type="button" id="lblOrd" hidden>Labels for this order</button>
+        <div class="two"><label class="f"><span>Paper</span><select id="lblPaper"><option value="a4">A4</option><option value="a3">A3</option></select></label>
+          <label class="f"><span>Cut lines</span><select id="lblCut"><option value="lines">Lines around each label</option><option value="marks">Corner marks</option><option value="none">None</option></select></label></div>
+        <div class="two"><label class="f"><span>Extra colour past the edge (bleed)</span><select id="lblBleed"><option value="0">None</option><option value="2">2 mm</option><option value="3">3 mm</option></select></label>
+          <label class="chk"><input type="checkbox" id="lblFoldM"> Fold marks</label></div>
+        <button type="button" id="lblPdf" class="pri wide">Save the print sheet (PDF)</button>
+        <div class="row lblprog" id="lblProgBox" hidden><progress id="lblProg" max="100" value="0" aria-label="Making the PDF"></progress><button type="button" id="lblCancel">Cancel</button></div>
+        <p class="note" id="lblPdfMsg" role="status" aria-live="polite"></p>
+      </details>
+      <label class="chk lbltechf"><input type="checkbox" id="lblTech"> Add a labels page to the tech sheet</label>
+    </div>
+    <div class="lblright">
+      <details class="lblsec" id="lblSecThis" open><summary id="lblThisT">This label</summary>
+        <label class="f"><span>Size</span><select id="lblPre"></select></label>
+        <div class="two"><label class="f"><span>Width (mm)</span><input type="number" id="lblW" min="8" max="150" step="1" inputmode="decimal"></label>
+          <label class="f"><span>Height (mm)</span><input type="number" id="lblH" min="8" max="220" step="1" inputmode="decimal"></label></div>
+        <label class="f" id="lblFoldF"><span>Fold</span><select id="lblFold"></select></label>
+        <p class="note" id="lblFoldN"></p>
+        <label class="f" id="lblMarF"><span>Seam allowance (mm): the part sewn into the seam</span><input type="number" id="lblMar" min="0" max="20" step="1" inputmode="decimal"></label>
+        <label class="f"><span>Material</span><select id="lblMat"></select></label>
+        <p class="note" id="lblMatN"></p>
+        <div class="two" id="lblCols"><label class="f" id="lblBgF"><span>Label colour</span><input type="color" id="lblBg"></label><label class="f"><span>Ink colour</span><input type="color" id="lblFg"></label></div>
+        <label class="chk" id="lblAutoInkF" hidden><input type="checkbox" id="lblAutoInk"> Pick the ink colour from the clothes colour</label>
+        <div id="lblShowF"><div class="mh" id="lblShowT">On this label</div><div class="lblshow" id="lblShow" role="group" aria-labelledby="lblShowT"></div></div>
+        <div class="two" id="lblPtF"><label class="f"><span>Text size</span><select id="lblPt"></select></label>
+          <label class="f"><span>Care symbol size</span><select id="lblSym"><option value="3.5">3.5 mm</option><option value="4">4 mm</option><option value="4.5">4.5 mm</option><option value="5">5 mm</option><option value="5.5">5.5 mm</option><option value="6">6 mm</option><option value="7">7 mm</option><option value="8">8 mm</option></select></label></div>
+      </details>
+      <details class="lblsec" id="lblSecBrand"><summary>Brand</summary>
+        <label class="f"><span>Brand name</span><input type="text" id="lblBrand" maxlength="40" autocomplete="off" spellcheck="false"></label>
+        <div class="two"><label class="f"><span>Font</span><select id="lblBFont"></select></label><label class="chk"><input type="checkbox" id="lblBBold"> Bold</label></div>
+        <label class="f"><span>Show</span><select id="lblBMode"><option value="auto">The logo when there is one, else the name</option><option value="name">The name</option><option value="logo">The logo</option><option value="both">The logo and the name</option></select></label>
+        <div class="lbllogo"><img id="lblLogoImg" alt="Your logo" hidden><span class="note" id="lblLogoNone">No logo yet.</span></div>
+        <div class="row"><button type="button" id="lblLogoOpen">Open a picture</button><input type="file" id="lblLogoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg" hidden tabindex="-1" aria-hidden="true">
+          <button type="button" id="lblLogoDel">Remove the logo</button></div>
+        <div class="row"><label class="f lblgrow"><span>Or a picture or text from your design</span><select id="lblLogoLay"></select></label><button type="button" id="lblLogoUse">Use it</button></div>
+        <label class="chk"><input type="checkbox" id="lblLogoW" checked> Make a white background see-through (for the next logo you add)</label>
+        <label class="chk"><input type="checkbox" id="lblLogoInk"> Logo in the ink colour on sewn labels (they are made with one colour)</label>
+      </details>
+      <details class="lblsec" id="lblSecComp"><summary>Fibres</summary>
+        <p class="note" id="lblFabN"></p>
+        <div class="lblcomp" id="lblComp"></div>
+        <div class="row"><button type="button" id="lblCompAdd">Add a fibre</button><button type="button" id="lblCompAuto">Use the fabric's fibres</button></div>
+        <p class="note lblsum" id="lblCompSum" role="status" aria-live="polite"></p>
+      </details>
+      <details class="lblsec" id="lblSecCare"><summary>Care</summary>
+        <ul class="note lblwhy" id="lblWhy"></ul>
+        <div class="row"><button type="button" id="lblCareAuto">Work it out again from the fabric and print</button></div>
+        <p class="note" id="lblCareMode"></p>
+        <div id="lblSyms"></div>
+        <div class="mh" id="lblExT">More care words</div><div class="lblex" id="lblEx" role="group" aria-labelledby="lblExT"></div>
+        <div class="mh" id="lblLangT">Languages on the labels</div><div class="fdchips" id="lblLangs" role="group" aria-labelledby="lblLangT"></div>
+        <p class="note">Arabic is written right to left. The hang tag and the printed neck label use the first two languages.</p>
+        <label class="chk"><input type="checkbox" id="lblCodes"> Show the language code (AR, EN, FR…) before each block</label>
+        <label class="f"><span>Font for the words</span><select id="lblFont"></select></label>
+      </details>
+      <details class="lblsec" id="lblSecMore"><summary>Made in, maker and numbers</summary>
+        <label class="f"><span>Made in</span><select id="lblOrigin"></select></label>
+        <label class="f" id="lblOriginXF" hidden><span>Country</span><input type="text" id="lblOriginX" maxlength="40" autocomplete="off"></label>
+        <label class="f"><span>Maker or importer (name and address)</span><textarea id="lblMaker" rows="2" maxlength="160"></textarea></label>
+        <div class="two"><label class="f"><span>Style number</span><input type="text" id="lblStyle" maxlength="24" autocomplete="off"></label><label class="f"><span>Batch number</span><input type="text" id="lblBatch" maxlength="24" autocomplete="off"></label></div>
+        <div class="two"><label class="f"><span>Size on the labels</span><input type="text" id="lblSize" maxlength="12" autocomplete="off"></label><label class="f"><span>RN or CA number (USA, Canada)</span><input type="text" id="lblRn" maxlength="20" autocomplete="off"></label></div>
+        <div class="mh">Your own lines (care label)</div>
+        <input type="text" id="lblFree0" maxlength="60" aria-label="Your own line 1" autocomplete="off"><input type="text" id="lblFree1" maxlength="60" aria-label="Your own line 2" autocomplete="off"><input type="text" id="lblFree2" maxlength="60" aria-label="Your own line 3" autocomplete="off">
+        <p class="note">Rules differ by country. Check what your country and the countries you sell to ask for.</p>
+      </details>
+      <details class="lblsec" id="lblSecTag"><summary>Hang tag</summary>
+        <div class="two"><label class="f"><span>Product name</span><input type="text" id="lblProd" maxlength="50" autocomplete="off"></label><label class="f"><span>Colour name</span><input type="text" id="lblColName" maxlength="30" autocomplete="off"></label></div>
+        <div class="two"><label class="f"><span>Price</span><input type="text" id="lblPrice" maxlength="12" inputmode="decimal" autocomplete="off"></label><label class="f"><span>Money</span><select id="lblCur"></select></label></div>
+        <label class="f"><span>A short story line</span><textarea id="lblStory" rows="2" maxlength="120"></textarea></label>
+        <label class="f"><span>Fabric name</span><input type="text" id="lblFab" maxlength="40" autocomplete="off"></label>
+        <label class="f"><span>Code</span><select id="lblCodeK"><option value="none">None</option><option value="qr">QR code (a link or any text)</option><option value="ean">Shop barcode (EAN-13)</option></select></label>
+        <label class="f" id="lblCodeVF"><span id="lblCodeVT">What the code holds</span><input type="text" id="lblCodeV" maxlength="300" autocomplete="off" spellcheck="false"></label>
+        <p class="note" id="lblCodeN" role="status" aria-live="polite"></p>
+      </details>
+      <details class="lblsec" id="lblSecRules"><summary>What the rules usually ask for</summary>
+        <ul class="lblrules">
+          <li><b>Almost everywhere:</b> the fibres in % (the biggest first), how to care for the clothes, where they were made, who made or imports them, and the size. The label must be sewn in and stay readable for the life of the clothes.</li>
+          <li><b>European Union:</b> the fibres in %, with the official fibre names, in the language of each country you sell in. The maker's (and the importer's) name and address go on the product or its packaging. Care symbols and “Made in” are not required by EU law, but shops and buyers expect them.</li>
+          <li><b>USA:</b> the fibres in %, “Made in …” at the inside neck, the company name or its RN number, and care instructions, in English.</li>
+          <li><b>Gulf countries</b> (Saudi Arabia and its neighbours): Arabic is required, other languages may be added. Fibres, country of origin and care symbols.</li>
+          <li><b>North Africa</b> (Tunisia, Algeria, Morocco): Arabic is required or expected and French is common. Fibres, care, origin, and the importer's name on imported clothes.</li>
+        </ul>
+        <p class="note">These are general notes, not legal advice. Check your country's rules.</p>
+      </details>
+    </div>
   </div>
 </div></div>
 <script src="lib/three.min.js"></script>
