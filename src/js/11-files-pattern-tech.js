@@ -35,7 +35,7 @@ document.querySelectorAll('[data-exp]').forEach(b=>b.onclick=async()=>{
  else{c=flatMock();n='mockup-front-back.png'}
  saveBlob(n,await blobOf(c))});
 document.addEventListener('click',e=>{if(!e.target.closest('#expMenu'))$('expMenu').open=false});
-$('saveProj').onclick=()=>{commit();const used=new Set([S.photos.front,S.photos.back,...S.layers.map(l=>l.asset)].filter(Boolean));const as={};lsoUsed(used);lblUsed(used);used.forEach(id=>as[id]=assets[id]);
+$('saveProj').onclick=()=>{commit();const used=new Set([S.photos.front,S.photos.back,...S.layers.map(l=>l.asset)].filter(Boolean));const as={};lsoUsed(used);lblUsed(used);shpUsed(used);used.forEach(id=>as[id]=assets[id]);
  const data={app:'tee-studio-3d',v:1,state:JSON.parse(snap()),assets:as,fonts:customFonts.filter(f=>S.layers.some(l=>l.font===f.name)),kinds:kinds.filter(k=>'k:'+k.id===S.type)};
  saveBlob('my-design.json',new Blob([JSON.stringify(data)],{type:'application/json'}))};
 $('openFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const before=snap();

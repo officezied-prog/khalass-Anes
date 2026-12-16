@@ -376,6 +376,15 @@
           <div id="stkKitBox" hidden><p class="note">The words of this badge move with it when you move, resize or turn it.</p><button type="button" id="stkUnkit">Let the words move on their own</button></div>
         </div>
         <button id="resetImg">Reset colours</button>
+        <div class="shpbox" id="shpBox">
+          <div class="mh">Sharper print</div>
+          <p class="note" id="shpNow"></p>
+          <div class="shpbtns">
+            <button type="button" id="shpUp" aria-haspopup="dialog"><b id="shpUpT">Enlarge</b><small>For photos: 2 to 4 times more pixels</small></button>
+            <button type="button" id="shpVec" aria-haspopup="dialog"><b id="shpVecT">Sharp shapes</b><small>For logos, drawings and words: sharp at any size</small></button>
+          </div>
+          <button type="button" id="shpBack" class="wide" hidden>Back to the original picture</button>
+        </div>
       </div>
     </div>
 
@@ -1003,6 +1012,48 @@
     </section>
   </div>
   <div class="ordjob" id="ordProgBox" hidden><progress id="ordProg" max="1" value="0" aria-label="How far the files are"></progress><span id="ordProgT"></span><button type="button" id="ordStop">Stop</button></div>
+</div></div>
+<div class="dlgwrap" id="shpDlg" hidden role="dialog" aria-modal="true" aria-labelledby="shpTitle"><div class="dlg shpdlg">
+  <div class="shphead"><h3 id="shpTitle">Sharper print</h3><button type="button" id="shpClose">Close</button></div>
+  <div class="seg wide shpmode" id="shpMode" role="group" aria-label="What to do"><button type="button" data-m="up" aria-pressed="true">Enlarge</button><button type="button" data-m="vec" aria-pressed="false">Sharp shapes</button></div>
+  <p class="note" id="shpHint"></p>
+  <div class="shpview" id="shpView" tabindex="0" role="img" aria-label="Before and after">
+    <canvas id="shpCv"></canvas>
+    <span class="shptag shpl">Before</span><span class="shptag shpr">After</span>
+    <p class="shpwait" id="shpWait" hidden>Working…</p>
+  </div>
+  <label class="f shpcmp"><span>Compare: slide to see before and after</span><input type="range" id="shpCmp" min="0" max="100" step="1" value="50"></label>
+  <div class="shpzoom" id="shpZoom"><button type="button" id="shpZout" aria-label="Zoom out">−</button><button type="button" id="shpZfit">Whole picture</button><button type="button" id="shpZin" aria-label="Zoom in">+</button><p class="note" id="shpViewN"></p></div>
+  <div id="shpUpBox">
+    <p class="note" id="shpUpNow"></p>
+    <div class="shpfs" id="shpF" role="radiogroup" aria-label="How much bigger">
+      <button type="button" role="radio" data-f="2" aria-checked="false"><b>2x</b><small></small></button>
+      <button type="button" role="radio" data-f="3" aria-checked="false"><b>3x</b><small></small></button>
+      <button type="button" role="radio" data-f="4" aria-checked="false"><b>4x</b><small></small></button>
+    </div>
+    <p class="note" id="shpFN"></p>
+    <label class="chk"><input type="checkbox" id="shpClean"> Clean up noise and JPEG blocks first</label>
+    <p class="note" id="shpCleanN"></p>
+    <p class="note shphon">Smoother edges when printed big. It cannot add detail that is not in the photo.</p>
+  </div>
+  <div id="shpVecBox" hidden>
+    <div class="shpvrow">
+      <label class="f"><span>Colours <output id="shpNO"></output></span><input type="range" id="shpN" min="1" max="8" step="1" value="3"></label>
+      <label class="chk"><input type="checkbox" id="shpAuto" checked> Choose by itself</label>
+    </div>
+    <div class="shpcols" id="shpCols" role="group" aria-label="Colours of the shapes"></div>
+    <p class="note">Remove a colour you do not want, for example the background. Tap a colour square to change it.</p>
+    <label class="f"><span>Detail <output id="shpDO"></output></span><input type="range" id="shpD" min="1" max="10" step="1" value="5"></label>
+    <label class="f"><span>Smoothness <output id="shpSO"></output></span><input type="range" id="shpS" min="1" max="10" step="1" value="5"></label>
+    <div class="seg shpbgv" id="shpBgV" role="group" aria-label="Show the shapes on"><button type="button" data-b="g" aria-pressed="true">Clothes colour</button><button type="button" data-b="c" aria-pressed="false">See-through</button><button type="button" data-b="o" aria-pressed="false">Outlines</button></div>
+    <p class="note" id="shpVInfo" role="status" aria-live="polite"></p>
+    <button type="button" id="shpSave">Save as SVG file (for cutters and printers)</button>
+  </div>
+  <div class="shpfoot">
+    <div class="shpprog" id="shpProg" hidden><progress id="shpBar" max="100" value="0" aria-label="Progress"></progress><span id="shpPT"></span><button type="button" id="shpStop">Stop</button></div>
+    <p class="note" id="shpMsg" role="status" aria-live="polite"></p>
+    <div class="row shpact"><button type="button" class="pri" id="shpGo">Use the bigger picture</button><button type="button" id="shpNo">Cancel</button></div>
+  </div>
 </div></div>
 <script src="lib/three.min.js"></script>
 <script>window.THREE||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous" referrerpolicy="no-referrer"><\/script>')</script>

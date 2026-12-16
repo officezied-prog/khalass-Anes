@@ -642,3 +642,51 @@ p.warn{display:block}
  .ordtabs button{padding:0 8px;font-size:13px}
  .ordpm{grid-template-columns:minmax(0,1fr) 120px}
  .ordbtns button{flex:1 1 auto}}
+/* sharper print (shp): enlarge a picture, or turn a drawing into sharp shapes */
+.shpbox{margin:14px 0 4px;padding:2px 12px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.shpbox .mh{margin-top:10px}
+.shpbox .note{margin:6px 0 0}
+.shpbtns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.shpbtns button{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;height:auto;min-height:66px;padding:8px 10px;text-align:left;background:var(--panel);line-height:1.25;white-space:normal}
+.shpbtns b{font-size:14px;font-weight:700}
+.shpbtns small{font-weight:400;font-size:12px;color:var(--mute)}
+#shpBack{margin-top:8px}
+.shpdlg{width:min(800px,96vw)}
+.shphead{display:flex;align-items:center;justify-content:space-between;gap:10px}.shphead h3{margin:0}
+.shpmode{margin:10px 0 2px}.shpmode button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+#shpHint{margin:8px 0}
+.shpview{position:relative;height:min(46vh,420px);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:repeating-conic-gradient(var(--soft) 0 25%,var(--line) 0 50%) 0 0/16px 16px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.shpview.drag{cursor:grabbing}
+.shpview canvas{display:block;width:100%;height:100%}
+.shptag{position:absolute;top:8px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(0,0,0,.62);color:#fff;pointer-events:none}
+.shptag.shpl{left:8px}.shptag.shpr{right:8px}
+.shpwait{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);margin:0;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(0,0,0,.62);color:#fff;pointer-events:none}
+.shpcmp{margin:8px 0 0}
+.shpzoom{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0 0}
+.shpzoom button{min-height:40px;padding:0 12px;font-size:13px}
+.shpzoom .note{margin:0;flex:1 1 180px}
+.shpfs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 6px}
+.shpfs button{flex-direction:column;gap:2px;height:auto;min-height:62px;padding:6px 4px;line-height:1.2}
+.shpfs button b{font-size:17px}
+.shpfs button small{font-weight:400;font-size:11.5px;color:var(--mute)}
+.shpfs button[aria-checked=true]{border:2px solid var(--acc);background:var(--panel)}
+.shpvrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:end}
+.shpvrow .chk{margin:0 0 10px}
+.shpcols{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin:6px 0 4px}
+.shpchip{display:grid;gap:3px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.shpchip input[type=color]{height:38px;padding:2px}
+.shpchip small{font-size:11.5px;color:var(--mute);text-align:center}
+.shpchip button{min-height:34px;padding:0 6px;font-size:12px}
+.shpchip button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink,#fff)}
+.shpchip.off input[type=color]{opacity:.3}
+.shpbgv{margin:2px 0 6px}.shpbgv button{min-height:36px;font-size:13px;padding:0 10px}
+.shpbgv button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.shpprog{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 0}
+.shpprog progress{flex:1 1 160px;height:12px;accent-color:var(--acc)}
+.shpprog span{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.shpprog button{min-height:40px}
+.shpfoot{position:sticky;bottom:-18px;z-index:2;margin:12px -20px -18px;padding:2px 20px 16px;background:var(--panel);border-top:1px solid var(--line)}
+.shpact{margin-top:10px}.shpact .pri{flex:1 1 220px}
+#shpMsg:empty{display:none}
+.shphon{border-left:3px solid var(--acc);padding-left:8px}
+@media(max-width:560px){#shpDlg{place-items:stretch}#shpDlg .shpdlg{width:100%;height:100%;max-height:none;border-radius:0;padding:12px max(12px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}.shpview{height:38vh}.shpbtns{grid-template-columns:minmax(0,1fr)}.shpact button{flex:1 1 40%}.shpfoot{bottom:calc(-14px - env(safe-area-inset-bottom));margin:10px -12px calc(-14px - env(safe-area-inset-bottom));padding:2px 12px calc(12px + env(safe-area-inset-bottom))}}

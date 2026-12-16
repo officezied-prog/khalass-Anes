@@ -22,5 +22,6 @@ js/18-cut-out.js
 js/19-text-effects.js
 js/20-labels.js
 js/21-order.js
+js/22-sharper-print.js
 js/99-start.js
 99-tail.html
