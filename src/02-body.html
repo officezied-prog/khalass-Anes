@@ -38,6 +38,8 @@
         <p class="note pmmnote" id="pmMirNote"></p>
         <button data-exp="shot">3D preview picture (PNG)</button>
         <button data-exp="flat">Front and back mockup (PNG)</button>
+        <button type="button" id="pkZip">Files for the print shop (ZIP)</button>
+        <button type="button" id="apvBtn">Approval for the customer</button>
         <button data-exp="tech">Tech sheet for the factory (PDF)</button>
         <button data-exp="patA4">Sewing pattern 1:1 (PDF, A4 pages)</button>
         <button data-exp="patLetter">Sewing pattern 1:1 (PDF, Letter pages)</button>
@@ -296,6 +298,9 @@
     </div>
 
     <div class="pane" id="p-ideas" hidden>
+      <h3>Ready-made for an occasion</h3>
+      <div class="occgrid" id="occGrid"></div>
+      <label class="chk"><input type="checkbox" id="occRep" checked> Replace what is on this side now</label>
       <h3>Find ideas on the internet</h3>
       <form class="row" id="srch">
         <input type="search" id="q" placeholder="vintage car t-shirt" aria-label="Search words">

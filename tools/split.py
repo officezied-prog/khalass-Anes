@@ -36,6 +36,7 @@ JS = [
     ('21-order.js', '/* ---------- order (ORD)'),
     ('22-sharper-print.js', '/* ---------- sharper print (shp)'),
     ('23-mockups-tryon.js', '/* ---------- mockups and try-on'),
+    ('24-approval-occasions-pack.js', '/* ---------- occasions, customer approval'),
     ('99-start.js', '/* ---------- sample design'),
 ]
 

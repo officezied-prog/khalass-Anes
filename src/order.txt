@@ -24,5 +24,6 @@ js/20-labels.js
 js/21-order.js
 js/22-sharper-print.js
 js/23-mockups-tryon.js
+js/24-approval-occasions-pack.js
 js/99-start.js
 99-tail.html
