@@ -30,6 +30,7 @@ JS = [
     ('15-sticker-library.js', '/* ---------- stickers: the built-in library'),
     ('16-stickers.js', '/* ---------- stickers: "Stickers and shapes"'),
     ('17-hq-print-files.js', '/* ---------- hq: big, sharp print files'),
+    ('18-cut-out.js', '/* ---------- cut out a part of a picture'),
     ('99-start.js', '/* ---------- sample design'),
 ]
 

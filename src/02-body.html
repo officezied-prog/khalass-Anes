@@ -602,6 +602,80 @@
   <div class="hqrsview" id="hqRsView" tabindex="0" role="img" aria-label="The picture at its printed size. Scroll to see more of it."><canvas id="hqRsCv"></canvas></div>
   <p class="note" id="hqRsInfo" role="status" aria-live="polite"></p>
 </div></div>
+<div class="lsobox" id="lsoBox" hidden>
+  <button type="button" class="wide" id="lsoGo" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Cut out a part</button>
+  <div class="row" id="lsoEdRow" hidden><button type="button" id="lsoEdit" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Edit the cut</button><button type="button" id="lsoWhole">Whole picture again</button></div>
+  <p class="note" id="lsoNote"></p>
+  <button type="button" class="wide" id="lsoSave" hidden>Save this part as a picture file (PNG)</button>
+</div>
+<div class="lsochip" id="lsoChip" hidden><button type="button" id="lsoChipGo" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Cut out a part</button><button type="button" class="lsox" id="lsoChipX" aria-label="Hide this offer">×</button></div>
+<div class="dlgwrap" id="lsoDlg" hidden role="dialog" aria-modal="true" aria-labelledby="lsoTitle" aria-describedby="lsoTipT"><div class="dlg lsodlg">
+  <div class="lsohead">
+    <h3 id="lsoTitle"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg><span id="lsoTtl">Cut out a part</span></h3>
+    <div class="lsohb">
+      <button type="button" class="lsoic" id="lsoUndo" aria-label="Undo (Ctrl+Z)" title="Undo (Ctrl+Z)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+      <button type="button" class="lsoic" id="lsoRedo" aria-label="Redo (Ctrl+Y)" title="Redo (Ctrl+Y)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+      <button type="button" id="lsoCancel">Cancel</button>
+      <button type="button" class="pri" id="lsoDone">Done</button>
+    </div>
+    <div class="lsoask" id="lsoAsk" hidden role="alert"><span>Close without cutting? What you drew here will be lost.</span><button type="button" id="lsoAskKeep">Keep cutting</button><button type="button" id="lsoAskGo">Close</button></div>
+  </div>
+  <div class="lsostage" id="lsoStage">
+    <canvas id="lsoC" tabindex="0" aria-label="The picture. Draw on it with the tool you picked to choose the part to keep. Arrow keys move the picture, plus and minus zoom."></canvas>
+    <p class="lsotip"><span id="lsoTipT" role="status" aria-live="polite"></span></p>
+    <div class="lsozoom" role="group" aria-label="Zoom">
+      <button type="button" id="lsoZo" aria-label="Zoom out" title="Zoom out (−)">−</button>
+      <output id="lsoZv" aria-live="off">100%</output>
+      <button type="button" id="lsoZi" aria-label="Zoom in" title="Zoom in (+)">+</button>
+      <button type="button" id="lsoFit" title="Show the whole picture (0)">Fit</button>
+    </div>
+    <div class="lsobusy" id="lsoBusy" hidden><div><p id="lsoBusyT" role="status" aria-live="polite">Working…</p><progress id="lsoProg" max="100" value="0" aria-label="Progress"></progress><button type="button" id="lsoStop">Stop</button></div></div>
+  </div>
+  <div class="lsoside" id="lsoSide">
+    <h4 id="lsoToolsH">Tool</h4>
+    <div class="lsotools" id="lsoTools" role="toolbar" aria-labelledby="lsoToolsH">
+      <button type="button" data-t="free" title="Draw around (D)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 18.5C5 17.6 3 15.4 3 12.6 3 8.2 7.2 4.5 12.4 4.5S21 7.6 21 11.4s-3.6 6.6-8.4 6.6c-1.5 0-2.9-.2-4.1-.6"/><circle cx="7.6" cy="19.4" r="1.7"/></svg>Draw around</button>
+      <button type="button" data-t="pts" title="Points (P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18 4.2 8.5 12 4.5l7.8 5.5-2.6 8.5z"/><circle cx="5" cy="18" r="1.6" fill="currentColor"/><circle cx="4.2" cy="8.5" r="1.6" fill="currentColor"/><circle cx="12" cy="4.5" r="1.6" fill="currentColor"/><circle cx="19.8" cy="10" r="1.6" fill="currentColor"/><circle cx="17.2" cy="18.5" r="1.6" fill="currentColor"/></svg>Points</button>
+      <button type="button" data-t="snap" title="Snap to edges (S)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h4.5v8a2.5 2.5 0 0 0 5 0v-8H19v8a7 7 0 0 1-14 0z"/><path d="M5 7.5h4.5M14.5 7.5H19"/></svg>Snap to edges</button>
+      <button type="button" data-t="magic" title="Magic tap (W)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 20 10.5-10.5"/><path d="m13 8 3 3"/><path d="M17 3v3M15.5 4.5h3M20 9v2.5M18.75 10.25h2.5M9.5 3.5v2M8.5 4.5h2"/></svg>Magic tap</button>
+      <button type="button" data-t="badd" title="Brush: add (B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.5a1.8 1.8 0 0 1 0 2.6L12 14.6 9.4 12l8.5-8.5a1.8 1.8 0 0 1 2.6 0z"/><path d="M9.2 13.4c-2.6-.2-4.4 1.4-4.6 3.6-.1 1.4-.6 2.3-1.6 3 3.6.6 7.4-.6 7.9-4.3z"/><path d="M5 3v5M2.5 5.5h5"/></svg>Brush: add</button>
+      <button type="button" data-t="bsub" title="Brush: erase (E)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.5a1.8 1.8 0 0 1 0 2.6L12 14.6 9.4 12l8.5-8.5a1.8 1.8 0 0 1 2.6 0z"/><path d="M9.2 13.4c-2.6-.2-4.4 1.4-4.6 3.6-.1 1.4-.6 2.3-1.6 3 3.6.6 7.4-.6 7.9-4.3z"/><path d="M2.5 5.5h5"/></svg>Brush: erase</button>
+      <button type="button" data-t="move" title="Move the view (H, or hold Space)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>Move</button>
+    </div>
+    <div class="seg wide lsomode" id="lsoMode" role="group" aria-label="What the next shape does"><button type="button" data-m="add" aria-pressed="true" class="on">Keep (add)</button><button type="button" data-m="sub" aria-pressed="false">Remove (make a hole)</button></div>
+    <div class="lsoopt" id="lsoOpt">
+      <label class="f" id="lsoBrR"><span><span>Brush size</span><output id="lsoBrO"></output></span><input type="range" id="lsoBr" min="4" max="160" step="1" value="28"></label>
+      <div id="lsoMagR">
+        <label class="f"><span><span>Colour match</span><output id="lsoTolO"></output></span><input type="range" id="lsoTol" min="0" max="100" step="1" value="30" aria-describedby="lsoTolN"></label>
+        <p class="note" id="lsoTolN">Low: only colours very close to the one you tap. High: more different colours too. It changes your last tap.</p>
+        <label class="chk"><input type="checkbox" id="lsoAll"> The same colour everywhere in the picture</label>
+      </div>
+      <div class="row" id="lsoPtR"><button type="button" id="lsoClose">Close the shape</button><button type="button" id="lsoBack">Remove last point</button></div>
+    </div>
+    <details class="lsomore" id="lsoMore" open><summary>Edge, preview and result</summary>
+      <label class="f"><span><span>Smooth edge</span><output id="lsoFeO"></output></span><input type="range" id="lsoFe" min="0" max="10" step="0.5" value="0" aria-describedby="lsoFeN"></label>
+      <p class="note" id="lsoFeN">Softens the edge, in pixels of the full-size picture. 0 = sharp.</p>
+      <label class="f"><span><span>Grow or shrink the edge</span><output id="lsoGrO"></output></span><input type="range" id="lsoGr" min="-25" max="25" step="1" value="0"></label>
+      <label class="chk"><input type="checkbox" id="lsoInv"> Keep everything except the shape (invert)</label>
+      <h4 id="lsoViewH">See it on</h4>
+      <div class="lsoview" id="lsoView" role="group" aria-labelledby="lsoViewH">
+        <button type="button" class="lsovpic" data-v="pic" aria-pressed="true"><i></i>Picture</button>
+        <button type="button" class="lsovchk" data-v="chk" aria-pressed="false"><i></i>See-through</button>
+        <button type="button" class="lsovgar" data-v="gar" aria-pressed="false"><i id="lsoGarI"></i>Clothes</button>
+        <button type="button" class="lsovblk" data-v="blk" aria-pressed="false"><i></i>Black</button>
+        <button type="button" class="lsovwht" data-v="wht" aria-pressed="false"><i></i>White</button>
+      </div>
+      <h4>When you press Done</h4>
+      <fieldset class="lsores"><legend class="lsovh">When you press Done</legend>
+        <label class="chk"><input type="radio" name="lsoRes" value="rep" id="lsoRep" checked><span><span id="lsoRepT">Replace this picture</span><small>The part stays exactly where it is on the clothes.</small></span></label>
+        <label class="chk"><input type="radio" name="lsoRes" value="add" id="lsoAdd"><span>Add as a new picture<small id="lsoAddS">The whole picture stays too; the part goes on top of it.</small></span></label>
+      </fieldset>
+      <p class="note lsoinfo" id="lsoInfo" role="status" aria-live="polite"></p>
+      <button type="button" class="wide" id="lsoClear">Start again</button>
+      <p class="note lsokeys">Keys: Enter = done, Esc = cancel, Ctrl+Z = undo, Ctrl+Y = redo, hold Space and drag = move, + and − = zoom, 0 = fit.</p>
+    </details>
+  </div>
+</div></div>
 <script src="lib/three.min.js"></script>
 <script>window.THREE||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous" referrerpolicy="no-referrer"><\/script>')</script>
 <script>

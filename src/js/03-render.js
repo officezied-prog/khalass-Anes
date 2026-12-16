@@ -165,7 +165,7 @@ function commit(){clearTimeout(ct);const s=snap();if(hist[hpos]===s)return;hist.
 function commitSoon(){clearTimeout(ct);ct=setTimeout(commit,400)}
 function restore(s){const o=JSON.parse(s);Object.assign(S,o);S.color=/^#[0-9a-f]{6}$/i.test(String(o.color))?String(o.color).toLowerCase():'#19191b';S.colorCode=typeof o.colorCode==='string'?o.colorCode.slice(0,40):'';S.look=o.look==='clean'?'clean':'photo';S.photos={...o.photos};S.layers=o.layers.map(l=>pmCleanL({...l}));
  if(!(typeof S.type==='string'&&(PRE[S.type]||S.type==='custom'||kindOf(S.type))))S.type='tshirt';S.spec=normSpec(o.spec,S.type);S.info=normInfo(o.info);S.fabric=fabOf(o.fabric)?o.fabric:'cotton';S.pm=PM.some(p=>p[0]===o.pm)?o.pm:'dtg';S.fabAuto=o.fabAuto!==false;S.blk=blkClean(o.blk);
- stkClean();hqRestore(o);if(!cur())selId=null;gKey=null;$('puff').value=S.puff;rebuild();dirty('front');dirty('back');syncAll()}
+ stkClean();hqRestore(o);lsoRestore(o);if(!cur())selId=null;gKey=null;$('puff').value=S.puff;rebuild();dirty('front');dirty('back');syncAll()}
 function updUndo(){$('undo').disabled=hpos<=0;$('redo').disabled=hpos>=hist.length-1}
 $('undo').onclick=()=>{commit();if(hpos>0){hpos--;restore(hist[hpos]);updUndo()}};
 $('redo').onclick=()=>{if(hpos<hist.length-1){hpos++;restore(hist[hpos]);updUndo()}};
