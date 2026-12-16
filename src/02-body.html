@@ -23,6 +23,7 @@
     <label class="btn" for="openFile">Open project</label>
     <input type="file" id="openFile" accept=".json,application/json" hidden>
     <button id="saveProj">Save project</button>
+    <button type="button" id="ordBtn" aria-haspopup="dialog" title="Customer, team names and numbers, price, quote and job sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4"/></svg>Order</button>
     <details class="menu" id="expMenu">
       <summary class="btn pri">Save picture</summary>
       <div class="mlist">
@@ -392,6 +393,15 @@
         <h3>Selected text</h3>
         <div class="pmslot" data-pmslot="text"></div>
         <label class="f"><span>Text</span><textarea data-p="text" rows="3" dir="auto" id="txtBox"></textarea></label>
+        <div class="ordbind" id="ordBindBox">
+          <label class="f"><span>Fill from the order list</span><select id="ordBind"><option value="">None: I type the text</option><option value="name">Name</option><option value="number">Number</option></select></label>
+          <div id="ordBindOpts" hidden>
+            <label class="chk"><input type="checkbox" id="ordCapsI"> Capital letters</label>
+            <label class="f"><span>Keep inside this width (cm)</span><input type="number" id="ordMaxW" min="0" max="100" step="0.5" inputmode="decimal" placeholder="No limit"></label>
+            <p class="note" id="ordBindNote"></p>
+            <button type="button" class="wide" id="ordBindOpen" aria-haspopup="dialog">Open the order list</button>
+          </div>
+        </div>
         <label class="f"><span>Font</span><select data-p="font" id="fontSel"></select></label>
         <button type="button" class="wide" id="fontBrowse" aria-haspopup="dialog" disabled>Browse fonts</button>
         <label class="btn wide" for="fontFile">Use my own font file</label>
@@ -866,6 +876,133 @@
       </details>
     </div>
   </div>
+</div></div>
+<div class="dlgwrap" id="ordDlg" hidden role="dialog" aria-modal="true" aria-labelledby="ordTitle"><div class="dlg orddlg">
+  <div class="ordtop">
+    <div class="ordhead"><h3 id="ordTitle">Order</h3><span class="ordno" id="ordNoTop"></span><span class="sp"></span><button type="button" id="ordUndo" title="Undo the last change (in the order or on the clothes)">Undo</button><button type="button" id="ordRedo" title="Redo">Redo</button><button type="button" id="ordClose">Close</button></div>
+    <div class="ordtabs" role="tablist" aria-label="Parts of the order" id="ordTabs">
+      <button type="button" role="tab" id="ordT-cust" aria-controls="ordP-cust" data-ordt="cust">Customer</button>
+      <button type="button" role="tab" id="ordT-list" aria-controls="ordP-list" data-ordt="list">List</button>
+      <button type="button" role="tab" id="ordT-team" aria-controls="ordP-team" data-ordt="team">Team</button>
+      <button type="button" role="tab" id="ordT-price" aria-controls="ordP-price" data-ordt="price">Price</button>
+      <button type="button" role="tab" id="ordT-save" aria-controls="ordP-save" data-ordt="save">Save</button>
+    </div>
+  </div>
+  <div class="ordbody" id="ordBody">
+    <section role="tabpanel" id="ordP-cust" aria-labelledby="ordT-cust" tabindex="-1">
+      <p class="note">Who the clothes are for. Everything here is saved with the project and shows on the quote and the job sheet.</p>
+      <div class="ordgrid">
+        <label class="f"><span>Customer name</span><input type="text" id="ordCName" maxlength="80" autocomplete="off" dir="auto"></label>
+        <label class="f"><span>Phone</span><input type="tel" id="ordCPhone" maxlength="40" autocomplete="off" dir="ltr"></label>
+        <label class="f"><span>Email (optional)</span><input type="email" id="ordCEmail" maxlength="120" autocomplete="off" dir="ltr"></label>
+        <label class="f"><span>Ready by (due date)</span><input type="date" id="ordCDue" min="2000-01-01" max="2100-12-31"></label>
+        <label class="f"><span>Order number</span><input type="text" id="ordNo" maxlength="24" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <p class="note">The app makes the order number from today's date. You can type your own.</p>
+      <label class="f"><span>Notes</span><textarea id="ordCNotes" rows="3" maxlength="1000" dir="auto" placeholder="Delivery, packing, anything agreed with the customer"></textarea></label>
+      <div class="ordbtns"><button type="button" id="ordNew">Start a new order</button></div>
+      <p class="note" id="ordCMsg" role="status" aria-live="polite"></p>
+    </section>
+    <section role="tabpanel" id="ordP-list" aria-labelledby="ordT-list" tabindex="-1" hidden>
+      <div class="ordsum" id="ordSum" role="status" aria-live="polite"></div>
+      <div class="ordhd" aria-hidden="true"><span>#</span><span>Name</span><span>Number</span><span>Size</span><span>Quantity</span><span>Note</span><span></span></div>
+      <div class="ordrows" id="ordRows" role="list" aria-label="Order list"></div>
+      <p class="note" id="ordEmpty">No rows yet. A row can be one player (name, number, size) or many plain pieces (size M, quantity 10).</p>
+      <div class="ordbtns"><button type="button" class="pri" id="ordAdd">Add a row</button><button type="button" id="ordAdd10">Add 10 rows</button><button type="button" id="ordClear">Remove all rows</button></div>
+      <details class="mx ordpaste" id="ordPasteBox"><summary>Paste rows from a spreadsheet</summary>
+        <p class="note">Copy the cells in Excel, Google Sheets or Numbers and paste them here, one player or one size per line. Columns: name, number, size, quantity, note (separated by tabs, commas or semicolons). A first line with these titles makes it sure; without it the app guesses. Short lines like "M x 10" work too. You can also paste straight into a name box of the list.</p>
+        <label class="f"><span>Rows to add</span><textarea id="ordPaste" rows="6" dir="auto" spellcheck="false" placeholder="Name&#9;Number&#9;Size&#10;Ahmed&#9;10&#9;M&#10;M x 10"></textarea></label>
+        <div class="ordbtns"><button type="button" class="pri" id="ordPasteAdd">Add to the list</button><button type="button" id="ordPasteRep">Replace the list</button></div>
+      </details>
+      <div class="ordbtns"><button type="button" id="ordCsvOpen">Open a CSV file</button><input type="file" id="ordCsvFile" accept=".csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values" hidden><button type="button" id="ordCsvSave">Save the list (CSV)</button></div>
+      <p class="note" id="ordLMsg" role="status" aria-live="polite"></p>
+    </section>
+    <section role="tabpanel" id="ordP-team" aria-labelledby="ordT-team" tabindex="-1" hidden>
+      <div id="ordTeamNone">
+        <p class="note">Names and numbers come from the list. Choose a text on the clothes, then under "Selected text" pick "Fill from the order list". Or start with a ready-made name and a big number on the back:</p>
+        <button type="button" class="pri" id="ordAddNN">Add a name and a big number to the back</button>
+      </div>
+      <div id="ordTeamBox">
+        <p class="note" id="ordTeamWhat"></p>
+        <div class="ordpv">
+          <figure><figcaption>Front</figcaption><canvas id="ordPvF" width="360" height="450" role="img" aria-label="Front of this player's clothes"></canvas></figure>
+          <figure><figcaption>Back</figcaption><canvas id="ordPvB" width="360" height="450" role="img" aria-label="Back of this player's clothes"></canvas></figure>
+        </div>
+        <div class="ordnav"><button type="button" id="ordPrev">‹ Previous</button><label class="f"><span class="ordvh">Player to show</span><select id="ordPl"></select></label><button type="button" id="ordNext">Next ›</button></div>
+        <p class="note" id="ordPvNote" role="status" aria-live="polite"></p>
+      </div>
+      <h4>Team print files</h4>
+      <label class="chk"><input type="checkbox" id="ordShared" checked> A side without names or numbers: one file for all pieces</label>
+      <p class="note">The ZIP has a print file for each player (row number, name, number and size in the file name), at real size and 300 DPI (a little less for very big prints, as with Save picture), and a list for the print shop (roster.csv). All the files of one side have the same size, so every piece is placed the same way. Rows without a name or number get one plain file.</p>
+      <div class="ordbtns"><button type="button" class="pri" id="ordZip">Save team print files (ZIP)</button><button type="button" id="ordRoster">Save the list for the print shop (CSV)</button></div>
+      <p class="note" id="ordTMsg" role="status" aria-live="polite"></p>
+    </section>
+    <section role="tabpanel" id="ordP-price" aria-labelledby="ordT-price" tabindex="-1" hidden>
+      <p class="note">Type your prices for one piece. Leave a box at 0 when it does not apply. The total updates as you type.</p>
+      <div class="ordpg">
+        <label class="f"><span>Currency</span><input type="text" id="ordCur" maxlength="8" autocomplete="off" spellcheck="false" placeholder="TND, SAR, USD, EUR…"></label>
+        <label class="f"><span>Decimals</span><select id="ordDec"><option value="0">None (1,250)</option><option value="1">1 (1,250.5)</option><option value="2">2 (1,250.50)</option><option value="3">3 (1,250.500)</option></select></label>
+      </div>
+      <h4>Clothes</h4>
+      <div class="ordpg">
+        <label class="f"><span>Price of one piece</span><input type="number" data-ordp="garment" min="0" step="any" inputmode="decimal"></label>
+        <label class="f"><span>Extra for big sizes</span><input type="number" data-ordp="big" min="0" step="any" inputmode="decimal"></label>
+        <label class="f"><span>Big sizes start at</span><select id="ordBigFrom"></select></label>
+      </div>
+      <h4>Printing, per side</h4>
+      <div id="ordPmBox"></div>
+      <h4>Names and numbers</h4>
+      <div class="ordpg">
+        <label class="f"><span>Price per name</span><input type="number" data-ordp="name" min="0" step="any" inputmode="decimal"></label>
+        <label class="f"><span>Price per number</span><input type="number" data-ordp="num" min="0" step="any" inputmode="decimal"></label>
+      </div>
+      <p class="note" id="ordNNNote"></p>
+      <h4>Once per order</h4>
+      <div class="ordpg">
+        <label class="f"><span>Set-up fee (design, samples)</span><input type="number" data-ordp="setup" min="0" step="any" inputmode="decimal"></label>
+        <label class="f"><span>Shipping</span><input type="number" data-ordp="ship" min="0" step="any" inputmode="decimal"></label>
+      </div>
+      <h4 id="ordDiscH">Quantity discount</h4>
+      <p class="note">From this many pieces, take this much off the pieces. The biggest step that fits the order is used.</p>
+      <div id="ordDisc" role="group" aria-labelledby="ordDiscH"></div>
+      <div class="ordbtns"><button type="button" id="ordDiscAdd">Add a discount step</button></div>
+      <h4>Profit, tax and deposit</h4>
+      <div class="ordpg">
+        <label class="f"><span>Profit (%)</span><input type="number" data-ordp="profit" min="0" max="1000" step="any" inputmode="decimal"></label>
+        <label class="f"><span>Tax (%)</span><input type="number" data-ordp="tax" min="0" max="100" step="any" inputmode="decimal"></label>
+        <label class="f"><span>Deposit to pay first (%)</span><input type="number" data-ordp="dep" min="0" max="100" step="any" inputmode="decimal"></label>
+      </div>
+      <p class="note">Profit is added into each price the customer sees; the quote does not show it.</p>
+      <div class="ordres" id="ordRes" role="status" aria-live="polite"></div>
+      <div class="ordbtns"><button type="button" id="ordUseShop">Use my shop prices</button><button type="button" id="ordSaveShop">Save these as my shop prices</button></div>
+      <p class="note" id="ordPMsg" role="status" aria-live="polite"></p>
+      <details class="mx" id="ordShopBox"><summary>My shop (kept on this device)</summary>
+        <p class="note">Shown on the quote and the job sheet. Kept in this browser only, not in the project file.</p>
+        <div class="ordgrid">
+          <label class="f"><span>Shop name</span><input type="text" id="ordSName" maxlength="60" autocomplete="off" dir="auto"></label>
+          <label class="f"><span>Shop phone</span><input type="tel" id="ordSPhone" maxlength="40" autocomplete="off" dir="ltr"></label>
+          <label class="f"><span>Address or website (optional)</span><input type="text" id="ordSAddr" maxlength="120" autocomplete="off" dir="auto"></label>
+        </div>
+        <div class="ordlogo"><img id="ordLogoImg" alt="Your shop logo" hidden><button type="button" id="ordLogoPick">Choose a logo picture</button><input type="file" id="ordLogoFile" accept="image/*" hidden><button type="button" id="ordLogoDel" hidden>Remove the logo</button></div>
+        <div class="ordbtns"><button type="button" id="ordShopReset">Reset my shop settings</button></div>
+        <p class="note" id="ordShopMsg" role="status" aria-live="polite"></p>
+      </details>
+    </section>
+    <section role="tabpanel" id="ordP-save" aria-labelledby="ordT-save" tabindex="-1" hidden>
+      <p class="note" id="ordSaveTip"></p>
+      <label class="f" style="max-width:420px"><span>Title on the customer's paper</span><select id="ordDocT"><option value="quote">Quote</option><option value="order">Order confirmation</option></select></label>
+      <div class="ordsave">
+        <button type="button" class="pri" id="ordQuote">Quote for the customer (PDF)</button>
+        <p class="note">Your shop, the customer, the front and back, clothes, fabric, colours, print methods, sizes, team list, prices, deposit, notes and a place to sign.</p>
+        <button type="button" class="pri" id="ordJob">Job sheet for the print shop (PDF)</button>
+        <p class="note">Pieces per size and colour, where each print goes (cm from the collar and from the centre, real size), how each part is made, file names, team list and packing notes.</p>
+        <button type="button" id="ordZip2">Team print files (ZIP)</button>
+        <button type="button" id="ordCsv2">Order list (CSV)</button>
+      </div>
+      <p class="note" id="ordSMsg" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+  <div class="ordjob" id="ordProgBox" hidden><progress id="ordProg" max="1" value="0" aria-label="How far the files are"></progress><span id="ordProgT"></span><button type="button" id="ordStop">Stop</button></div>
 </div></div>
 <script src="lib/three.min.js"></script>
 <script>window.THREE||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous" referrerpolicy="no-referrer"><\/script>')</script>

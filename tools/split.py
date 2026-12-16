@@ -33,6 +33,7 @@ JS = [
     ('18-cut-out.js', '/* ---------- cut out a part of a picture'),
     ('19-text-effects.js', '/* ---------- tx2: more text effects'),
     ('20-labels.js', '/* ---------- LBL: clothing labels and tags'),
+    ('21-order.js', '/* ---------- order (ORD)'),
     ('99-start.js', '/* ---------- sample design'),
 ]
 

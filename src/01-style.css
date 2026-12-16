@@ -559,3 +559,86 @@ p.warn{display:block}
  .lbltypes{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.lbltypes button{flex:none}
  .lblsyms button{width:48px;height:48px;min-height:48px}.lblsyms button svg{width:34px;height:35px}
 }
+/* order: the Order window (customer, list, team, price, save) and "Fill from the order list" in Selected text */
+#ordDlg{z-index:59}
+.orddlg{width:min(1000px,96vw);height:min(92vh,1040px);height:min(92dvh,1040px);max-height:96vh;display:flex;flex-direction:column;padding:0;overflow:hidden}
+.ordtop{padding:12px 18px 0;border-bottom:1px solid var(--line);flex:none}
+.ordhead{display:flex;align-items:center;gap:8px}.ordhead h3{margin:0}
+.ordno{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ordhead button{min-height:40px;padding:0 12px}
+.ordtabs{display:flex;gap:2px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.ordtabs button{flex:1 0 auto;border:0;border-radius:0;background:none;min-height:46px;padding:0 12px;color:var(--mute);border-bottom:3px solid transparent;font-size:14px}
+.ordtabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+.ordbody{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px 18px 22px}
+.ordbody section:focus{outline:none}
+.ordbody h4{margin:16px 0 4px;font-size:14px}
+.orddlg input[type=number],.orddlg input[type=tel],.orddlg input[type=email],.orddlg input[type=date],.ordbind input[type=number]{font:16px/1.3 Inter,system-ui,sans-serif;width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);min-height:44px}
+.ordgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 14px}
+.ordpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:0 14px}
+.ordpg .f,.ordgrid .f{margin:6px 0}
+.ordvh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.ordsum{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;font-size:14px}
+.ordsum span{border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--soft);font-variant-numeric:tabular-nums}
+.ordsum b{font-size:15px;margin-right:4px}
+.ordsum .bad{border-color:#c08a2c;border-style:dashed}
+.ordhd,.ordrow{display:grid;grid-template-columns:30px minmax(0,2.2fr) 70px 104px 92px minmax(0,1.5fr) 42px;gap:6px;align-items:center}
+.ordqw{display:flex;align-items:center;gap:4px;min-width:0}.ordqw span{color:var(--mute);font-size:15px;flex:none}.ordqw input{flex:1;min-width:0}
+.ordhd{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;padding:4px 0;border-bottom:1px solid var(--line)}
+.ordrow{padding:5px 0;border-bottom:1px solid var(--line)}
+.ordrow input,.ordrow select{min-height:42px;padding:8px 8px}
+.ordrow select{padding:0 4px}
+.ordi{font-size:13px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.ordx{min-height:40px;width:40px;padding:0}
+.ordx.sure,.ordsure{background:var(--acc);border-color:var(--acc);color:var(--acc-ink,#fff)}
+.ordrows{display:grid}
+.ordbtns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ordpaste{margin-top:12px}
+.ordpaste textarea{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.ordpv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;max-width:620px;margin:8px 0}
+.ordpv figure{margin:0;display:grid;gap:4px;align-content:start}.ordpv figcaption{font-weight:700;font-size:14px}
+.ordpv canvas{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:10px;border:1px solid var(--line);background:#e4e3df}
+.ordnav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;max-width:620px}
+.ordnav .f{margin:0}
+.ordjob{display:flex;align-items:center;gap:10px;flex:none;padding:10px 18px;border-top:1px solid var(--line);background:var(--soft)}
+.ordjob[hidden]{display:none}
+.ordjob progress{flex:0 1 220px;min-width:60px;height:14px;accent-color:var(--acc)}
+.ordjob span{flex:1 1 0;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ordjob button{flex:none;min-height:40px}
+.ordpm{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,180px);gap:6px 12px;align-items:center;margin:6px 0;max-width:680px}
+.ordpm span{font-size:14px}
+.ordpm .note{grid-column:1/-1;margin:0 0 4px}
+.orddisc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 42px;gap:6px 10px;align-items:end;max-width:520px}
+.orddisc .f{margin:4px 0}
+.ordres{margin:14px 0;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--soft)}
+.ordres table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.ordres td{padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.ordres td:last-child{text-align:right;white-space:nowrap}
+.ordres td.m{color:var(--mute);white-space:nowrap}
+.ordres tr.t td{font-weight:800;font-size:17px;border-bottom:2px solid var(--ink)}
+.ordres tr.k td{font-weight:700}
+.ordres tr.p td{color:var(--mute);font-style:italic;border-bottom:0}
+.ordlogo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.ordlogo img{max-width:140px;max-height:70px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:4px}
+.ordsave{display:grid;gap:4px;max-width:640px}
+.ordsave button{justify-content:flex-start;text-align:left;min-height:50px;margin-top:10px}
+.ordsave .note{margin:0 0 4px}
+.ordbind{border:1px solid var(--line);border-radius:12px;padding:0 12px 8px;margin:6px 0 4px;background:var(--soft)}
+.ordbind .f{margin:8px 0 4px}
+.ordbind select,.ordbind input[type=number]{background:var(--panel)}
+.ordbind .note{margin:4px 0 8px}
+.ordtb{opacity:.6;cursor:not-allowed}
+#ordBtn svg{width:18px;height:18px;flex:none}
+@media(max-width:640px){
+ .ordhd{display:none}
+ .ordrow{grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) 72px 42px;grid-template-areas:"i n n nb x" ". sz q nt nt";row-gap:6px;padding:8px 0}
+ .ordrow .ordi{grid-area:i}.ordrow .ordn{grid-area:n}.ordrow .ordnb{grid-area:nb}.ordrow .ordsz{grid-area:sz}.ordrow .ordqw{grid-area:q}.ordrow .ordnt{grid-area:nt}.ordrow .ordx{grid-area:x}}
+@media(max-width:560px){
+ #ordDlg{place-items:stretch}
+ #ordDlg .orddlg{width:100%;height:100%;max-height:none;border-radius:0}
+ .ordtop{padding:10px 12px 0;padding-top:max(10px,env(safe-area-inset-top))}
+ .ordbody{padding:6px 12px calc(18px + env(safe-area-inset-bottom))}
+ .ordjob{padding:8px 12px calc(8px + env(safe-area-inset-bottom));flex-wrap:wrap}.ordjob progress{flex:1 1 100%}
+ .ordno{display:none}
+ .ordtabs button{padding:0 8px;font-size:13px}
+ .ordpm{grid-template-columns:minmax(0,1fr) 120px}
+ .ordbtns button{flex:1 1 auto}}
